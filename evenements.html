@@ -13,51 +13,29 @@
   <link rel="stylesheet" href="css/structure.css?v=20261208b">
   <link rel="stylesheet" href="css/chatbot.css">
   <script>window.GPE_BASE = "";</script>
+<link rel="stylesheet" href="css/sw-menu.css?v=20261212">
 </head>
 <body class="home inner page-events">
 <a class="sr-only" href="#contenu">Aller au contenu</a>
 
-<header class="header">
-  <div class="container">
-    <a href="index.html" class="brand" aria-label="GPE, Université de Kinshasa : accueil">
-      <img src="assets/img/logo-gpe.png" alt="Logo du GPE">
-      
-    </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <ul class="nav-list">
-      <li class="nav-item">
-        <a href="index.html" class="nav-link"><span data-i18n="nav_home">Accueil</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="formations.html" class="nav-link"><span data-i18n="nav_formations">Formations</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="evenements.html" class="nav-link active" aria-current="page"><span data-i18n="nav_events">Événements</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="a-propos.html" class="nav-link"><span data-i18n="nav_gpe2">GPE</span> <i class="fa fa-chevron-down"></i></a>
-        <div class="dropdown"><a href="a-propos.html" class="dd-arrow">À propos <i class="fa fa-arrow-right"></i></a><a href="enseignants.html" class="dd-arrow">Nos enseignants <i class="fa fa-arrow-right"></i></a><a href="debouches.html" class="dd-arrow">Débouchés <i class="fa fa-arrow-right"></i></a></div>
-      </li>
-      <li class="nav-item">
-        <a href="candidatures.html" class="nav-link"><span data-i18n="nav_auditeurs">Auditeurs</span> <i class="fa fa-chevron-down"></i></a>
-        <div class="dropdown"><a href="candidatures.html" class="dd-arrow">Candidatures <i class="fa fa-arrow-right"></i></a><a href="admission.html" class="dd-arrow">Admission <i class="fa fa-arrow-right"></i></a><a href="auditeurs.html" class="dd-arrow">Nos auditeurs <i class="fa fa-arrow-right"></i></a></div>
-      </li>
-      <li class="nav-item">
-        <a href="blog.html" class="nav-link"><span data-i18n="nav_blog">Blog</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="mediatheque.html" class="nav-link"><span data-i18n="nav_media">Médiathèque</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="faq.html" class="nav-link"><span data-i18n="nav_faq">FAQ</span></a>
-      </li>
-      <li class="nav-item">
-        <a href="connexion.html" class="nav-link"><span data-i18n="nav_ecampus">E-Campus</span></a>
-      </li>
-      </ul>
+<header class="sw-header" data-sw-header>
+  <a class="sw-skip" href="#contenu" data-sw-i18n="sw_skip">Aller au contenu</a>
+  <div class="sw-bar">
+    <a class="sw-logo" href="index.html" aria-label="GPE, Université de Kinshasa : accueil"><img src="assets/img/logo-gpe.png" alt="Logo du GPE" width="240" height="240"></a>
+    <nav class="sw-primary" aria-label="Navigation principale">
+      <a class="sw-link" href="index.html"><span data-i18n="nav_home">Accueil</span></a>
+      <a class="sw-link" href="formations.html"><span data-i18n="nav_formations">Formations</span></a>
+      <a class="sw-link is-current" href="evenements.html" aria-current="page"><span data-i18n="nav_events">Événements</span></a>
+      <button type="button" class="sw-link sw-trigger" data-sw-panel="gpe" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="sw-link sw-trigger" data-sw-panel="aud" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="sw-sep" aria-hidden="true"></span>
+      <a class="sw-link sw-direct" href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+      <a class="sw-link sw-direct" href="mediatheque.html"><span data-i18n="nav_media">Médiathèque</span></a>
+      <a class="sw-link sw-direct" href="faq.html"><span data-i18n="nav_faq">FAQ</span></a>
+      <a class="sw-link sw-direct" href="connexion.html"><span data-i18n="nav_ecampus">E-Campus</span></a>
     </nav>
-    <div class="header-actions">
-      <a href="connexion.html" class="btn-login"><span class="btn-login-icon"><i class="fa fa-user"></i></span><span data-i18n="btn_login">Connexion</span></a>
+    <div class="sw-right">
+      <a class="sw-cta" href="connexion.html"><span data-i18n="btn_login">Connexion</span></a>
       <div class="lang-dd lang-header">
         <button class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Choisir la langue"><span class="lang-current"><img class="flag" src="assets/img/flag-fr.svg" alt="" width="22" height="16"><span>FR</span></span><i class="fa fa-chevron-down"></i></button>
         <div class="lang-list" role="menu">
@@ -65,39 +43,66 @@
           <button data-lang-btn="en" role="menuitem"><img class="flag" src="assets/img/flag-gb.svg" alt="" width="22" height="16"><span>EN</span><small>English</small></button>
         </div>
       </div>
-      <button class="icon-btn burger" data-open-menu aria-label="Ouvrir le menu"><i class="fa fa-bars"></i></button>
+      <button type="button" class="sw-burger" aria-expanded="false" aria-controls="sw-drawer" aria-label="Ouvrir le menu"><svg class="sw-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="sw-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+  <div class="sw-mega" id="sw-mega" hidden>
+    <div class="sw-mega-inner">
+      <div class="sw-mega-side" role="tablist" aria-orientation="vertical">
+        <button type="button" role="tab" class="sw-mega-side-item" data-sw-panel="gpe" aria-selected="false"><span data-i18n="nav_gpe2">GPE</span></button>
+        <button type="button" role="tab" class="sw-mega-side-item" data-sw-panel="aud" aria-selected="false"><span data-i18n="nav_auditeurs">Auditeurs</span></button>
+      </div>
+      <div class="sw-mega-main">
+        <div class="sw-mega-panel" data-sw-panel-id="gpe" role="tabpanel" hidden>
+          <div class="sw-mega-head"><span class="sw-mega-title" data-sw-i18n="sw_gpe_title">Le GPE</span><a class="sw-mega-cta" href="a-propos.html"><span data-sw-i18n="sw_gpe_cta">Découvrir le GPE</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <ul class="sw-mega-links">
+            <li><a href="a-propos.html"><span class="sw-mega-label"><span data-sw-i18n="sw_about">À propos</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_about_d">Notre histoire depuis l'accord de Harare, notre mission et notre gouvernance.</span></a></li>
+            <li><a href="enseignants.html"><span class="sw-mega-label"><span data-sw-i18n="sw_teachers">Nos enseignants</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_teachers_d">Les universitaires et praticiens qui forment les auditeurs.</span></a></li>
+            <li><a href="debouches.html"><span class="sw-mega-label"><span data-sw-i18n="sw_careers">Débouchés</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_careers_d">Les carrières ouvertes aux diplômés du GPE.</span></a></li>
+          </ul>
+        </div>
+        <div class="sw-mega-panel" data-sw-panel-id="aud" role="tabpanel" hidden>
+          <div class="sw-mega-head"><span class="sw-mega-title" data-sw-i18n="sw_aud_title">Auditeurs</span><a class="sw-mega-cta" href="candidatures.html"><span data-sw-i18n="sw_aud_cta">Candidater</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <ul class="sw-mega-links">
+            <li><a href="candidatures.html"><span class="sw-mega-label"><span data-sw-i18n="sw_apply">Candidatures</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_apply_d">Calendrier, pièces à fournir et dépôt du dossier.</span></a></li>
+            <li><a href="admission.html"><span class="sw-mega-label"><span data-sw-i18n="sw_admission">Admission</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_admission_d">Conditions d'accès et étapes de la sélection.</span></a></li>
+            <li><a href="auditeurs.html"><span class="sw-mega-label"><span data-sw-i18n="sw_students">Nos auditeurs</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_students_d">Les promotions et le réseau des anciens du GPE.</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sw-drawer" id="sw-drawer" hidden>
+    <a class="sw-drawer-link" href="index.html"><span data-i18n="nav_home">Accueil</span></a>
+    <a class="sw-drawer-link" href="formations.html"><span data-i18n="nav_formations">Formations</span></a>
+    <a class="sw-drawer-link is-current" href="evenements.html" aria-current="page"><span data-i18n="nav_events">Événements</span></a>
+    <div class="sw-drawer-group">
+      <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul hidden>
+        <li><a href="a-propos.html"><span data-sw-i18n="sw_about">À propos</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+        <li><a href="enseignants.html"><span data-sw-i18n="sw_teachers">Nos enseignants</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+        <li><a href="debouches.html"><span data-sw-i18n="sw_careers">Débouchés</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="sw-drawer-group">
+      <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul hidden>
+        <li><a href="candidatures.html"><span data-sw-i18n="sw_apply">Candidatures</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+        <li><a href="admission.html"><span data-sw-i18n="sw_admission">Admission</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+        <li><a href="auditeurs.html"><span data-sw-i18n="sw_students">Nos auditeurs</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+      </ul>
+    </div>
+    <a class="sw-drawer-link" href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+    <a class="sw-drawer-link" href="mediatheque.html"><span data-i18n="nav_media">Médiathèque</span></a>
+    <a class="sw-drawer-link" href="faq.html"><span data-i18n="nav_faq">FAQ</span></a>
+    <a class="sw-drawer-link" href="connexion.html"><span data-i18n="nav_ecampus">E-Campus</span></a>
+    <div class="sw-drawer-foot">
+      <div class="sw-drawer-lang"><button data-lang-btn="fr" class="active"><img class="flag" src="assets/img/flag-fr.svg" alt="" width="22" height="16"> Français</button><button data-lang-btn="en"><img class="flag" src="assets/img/flag-gb.svg" alt="" width="22" height="16"> English</button></div>
+      <a class="sw-cta sw-cta--block" href="connexion.html"><span data-i18n="btn_login">Connexion</span></a>
     </div>
   </div>
 </header>
 
-<div class="mobile-menu" role="dialog" aria-label="Menu">
-  <div class="mobile-menu-head">
-    <a href="index.html" class="brand"><img src="assets/img/logo-gpe.png" alt="GPE"></a>
-    <button class="icon-btn" data-close-menu aria-label="Fermer le menu"><i class="fa fa-xmark"></i></button>
-  </div>
-  <div class="mobile-lang"><button data-lang-btn="fr" class="active"><img class="flag" src="assets/img/flag-fr.svg" alt="" width="22" height="16"> FR · Français</button><button data-lang-btn="en"><img class="flag" src="assets/img/flag-gb.svg" alt="" width="22" height="16"> EN · English</button></div>
-  <ul class="mobile-nav">
-      <li><a href="index.html"><span data-i18n="nav_home">Accueil</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li><a href="formations.html"><span data-i18n="nav_formations">Formations</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li><a href="evenements.html"><span data-i18n="nav_events">Événements</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li>
-        <button class="acc-btn" aria-expanded="false"><span data-i18n="nav_gpe2">GPE</span> <i class="fa fa-chevron-down"></i></button>
-        <div class="mobile-sub"><a href="a-propos.html">À propos</a><a href="enseignants.html">Nos enseignants</a><a href="debouches.html">Débouchés</a></div>
-      </li>
-      <li>
-        <button class="acc-btn" aria-expanded="false"><span data-i18n="nav_auditeurs">Auditeurs</span> <i class="fa fa-chevron-down"></i></button>
-        <div class="mobile-sub"><a href="candidatures.html">Candidatures</a><a href="admission.html">Admission</a><a href="auditeurs.html">Nos auditeurs</a></div>
-      </li>
-      <li><a href="blog.html"><span data-i18n="nav_blog">Blog</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li><a href="mediatheque.html"><span data-i18n="nav_media">Médiathèque</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li><a href="faq.html"><span data-i18n="nav_faq">FAQ</span> <i class="fa fa-arrow-right"></i></a></li>
-      <li><a href="connexion.html"><span data-i18n="nav_ecampus">E-Campus</span> <i class="fa fa-arrow-right"></i></a></li>
-  </ul>
-  <div class="mobile-actions">
-    <a href="connexion.html" class="btn btn-blue"><i class="fa fa-user"></i> <span data-i18n="btn_login">Connexion</span></a>
-  </div>
-  <div class="mobile-contact">coord.gpe@gmail.com · +243 817 357 263<br>Campus de Kinshasa (Lemba)</div>
-</div>
 <main id="contenu">
 <section class="page-hero on-dark">
   <div class="page-hero-bg" style="background-image:url('assets/img/gpe-poignee-de-main.jpg');background-position:40% 30%" aria-hidden="true"></div>
@@ -212,5 +217,6 @@
 <script src="js/scroll-fx.js"></script>
 <script src="js/structure.js?v=20261208b"></script>
 <script src="js/chatbot.js?v=20261208b"></script>
+<script src="js/sw-menu.js?v=20261212"></script>
 </body>
 </html>
