@@ -337,3 +337,4 @@
   .gm-legend { position: static; margin: 0 12px 12px; }
   .hm-events { padding: 70px 0; }
 }
+.af-labels line, .af-labels circle { pointer-events: none; }
