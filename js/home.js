@@ -27,15 +27,30 @@
     show(0); start();
   });
 
-  /* ---------- Cartes de formations : boutons de défilement ---------- */
+  /* ---------- Cartes de formations : défilement automatique, sans flèches ---------- */
   const track = document.querySelector('[data-track]');
-  document.querySelectorAll('[data-scroll]').forEach(btn => btn.addEventListener('click', () => {
-    if (!track) return;
-    const card = track.querySelector('.hm-offer');
-    const step = card ? card.getBoundingClientRect().width + 28 : 320;
-    track.scrollBy({ left: step * parseInt(btn.dataset.scroll, 10), behavior: 'smooth' });
-  }));
-
+  if (track) {
+    const cards = [...track.querySelectorAll('.hm-offer')];
+    let idx = 0;
+    const step = () => {
+      if (!cards.length) return;
+      const max = track.scrollWidth - track.clientWidth;
+      idx = (track.scrollLeft >= max - 4) ? 0 : idx + 1;
+      if (idx >= cards.length) idx = 0;
+      const left = Math.min(cards[idx].offsetLeft - cards[0].offsetLeft, max);
+      track.scrollTo({ left: idx === 0 ? 0 : left, behavior: 'smooth' });
+    };
+    let visible = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .3 }).observe(track);
+    } else { visible = true; }
+    let paused = false;
+    track.addEventListener('mouseenter', () => { paused = true; });
+    track.addEventListener('mouseleave', () => { paused = false; });
+    track.addEventListener('focusin', () => { paused = true; });
+    track.addEventListener('focusout', () => { paused = false; });
+    setInterval(() => { if (!paused && visible) step(); }, parseInt(track.dataset.interval, 10) || 3500);
+  }
 
   /* ---------- Carte de l'Afrique : pays du réseau GPE ---------- */
   const afMap = document.getElementById('afMap');
@@ -57,6 +72,11 @@
       afTip.style.left = x + 'px'; afTip.style.top = y + 'px';
       afTip.classList.add('show');
     };
+    afMap.querySelectorAll('.af-c.is-other').forEach(p => {
+      p.addEventListener('mouseenter', e => { p.classList.add('is-on'); tipFor(p, e); });
+      p.addEventListener('mousemove', e => tipFor(p, e));
+      p.addEventListener('mouseleave', () => { p.classList.remove('is-on'); afTip.classList.remove('show'); });
+    });
     afMap.querySelectorAll('.af-c.is-net').forEach(p => {
       p.addEventListener('mouseenter', e => { setOn(p.dataset.c, true); tipFor(p, e); });
       p.addEventListener('mousemove', e => tipFor(p, e));
