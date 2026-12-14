@@ -25,7 +25,7 @@
     h1_admissions: "Join the first intake of the GPE master's", h1_recherche: 'Ideas for decision-makers, labs for action',
     h1_partenaires: 'GPE cannot be reborn alone', h1_alumni: 'A network across fifteen countries',
     h1_actualites: 'News and events', h1_contact: "Let's talk about your project",
-    nav_events: 'Events', nav_gpe2: 'GPE', nav_auditeurs: 'Students', nav_blog: 'Blog', nav_media: 'Media library', nav_faq: 'FAQ', nav_ecampus: 'E-Campus',
+    nav_events: 'Events', nav_news: 'News', nav_gpe2: 'GPE', nav_auditeurs: 'Students', nav_blog: 'Blog', nav_media: 'Media library', nav_faq: 'FAQ', nav_ecampus: 'E-Campus',
     f_legal: 'Legal notice', f_privacy: 'Privacy', f_access: 'Getting here', f_question: 'A question?'
   };
 

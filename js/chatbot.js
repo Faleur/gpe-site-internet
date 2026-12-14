@@ -8,7 +8,7 @@ function gpeNav(target) {
   const base = window.GPE_BASE || '';
   const slugs = ['gestion-de-la-politique-economique','finances-publiques','passation-des-marches-publics','ppp-et-infrastructures','energie-et-grands-projets','transports-logistique-corridors','numerique-ia-administration','mines-et-minerais-critiques','gouvernance-environnementale','intelligence-economique-ingenierie-financiere'];
   const map = {
-    '#formations': 'formations.html', '#formations-certificats': 'formations.html#certificats',
+    '#formations': 'formations.html', '#formations-certificats': 'certificats-executifs.html',
     '#admissions': 'admission.html', '#partenaires': 'partenaires.html', '#contact': 'contact.html',
     '#newsletter': 'blog.html#newsletter'
   };

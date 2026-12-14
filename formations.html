@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formations · GPE Kinshasa</title>
-  <meta name="description" content="Catalogue des formations du GPE Kinshasa : master professionnel LMD, formations longues, séminaires et certificats exécutifs.">
+  <meta name="description" content="Formations du GPE Kinshasa : master professionnel LMD en dix parcours, formations longues, séminaires de perfectionnement et certificats exécutifs.">
   <link rel="icon" type="image/png" href="assets/img/logo-gpe.png">
   <link href="assets/vendor/fonts/lexend.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="css/chatbot.css">
   <script>window.GPE_BASE = "";</script>
 <link rel="stylesheet" href="css/sw-menu.css?v=20261212">
+<link rel="stylesheet" href="css/formations.css?v=20261212h">
+<link rel="stylesheet" href="css/fo-search.css?v=20261214">
 </head>
 <body class="home inner page-formations">
 <a class="sr-only" href="#contenu">Aller au contenu</a>
@@ -24,12 +26,11 @@
     <a class="sw-logo" href="index.html" aria-label="GPE, Université de Kinshasa : accueil"><img src="assets/img/logo-gpe.png" alt="Logo du GPE" width="240" height="240"></a>
     <nav class="sw-primary" aria-label="Navigation principale">
       <a class="sw-link" href="index.html"><span data-i18n="nav_home">Accueil</span></a>
-      <a class="sw-link is-current" href="formations.html" aria-current="page"><span data-i18n="nav_formations">Formations</span></a>
-      <a class="sw-link" href="evenements.html"><span data-i18n="nav_events">Événements</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="gpe" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a class="sw-link is-current" href="formations.html" aria-current="page"><span data-i18n="nav_formations">Formations</span></a>
+      <a class="sw-link" href="blog.html"><span data-i18n="nav_news">Actualités</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="aud" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <span class="sw-sep" aria-hidden="true"></span>
-      <a class="sw-link sw-direct" href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
       <a class="sw-link sw-direct" href="mediatheque.html"><span data-i18n="nav_media">Médiathèque</span></a>
       <a class="sw-link sw-direct" href="faq.html"><span data-i18n="nav_faq">FAQ</span></a>
       <a class="sw-link sw-direct" href="connexion.html"><span data-i18n="nav_ecampus">E-Campus</span></a>
@@ -74,8 +75,6 @@
   </div>
   <div class="sw-drawer" id="sw-drawer" hidden>
     <a class="sw-drawer-link" href="index.html"><span data-i18n="nav_home">Accueil</span></a>
-    <a class="sw-drawer-link is-current" href="formations.html" aria-current="page"><span data-i18n="nav_formations">Formations</span></a>
-    <a class="sw-drawer-link" href="evenements.html"><span data-i18n="nav_events">Événements</span></a>
     <div class="sw-drawer-group">
       <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul hidden>
@@ -84,6 +83,8 @@
         <li><a href="debouches.html"><span data-sw-i18n="sw_careers">Débouchés</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       </ul>
     </div>
+    <a class="sw-drawer-link is-current" href="formations.html" aria-current="page"><span data-i18n="nav_formations">Formations</span></a>
+    <a class="sw-drawer-link" href="blog.html"><span data-i18n="nav_news">Actualités</span></a>
     <div class="sw-drawer-group">
       <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul hidden>
@@ -92,7 +93,6 @@
         <li><a href="auditeurs.html"><span data-sw-i18n="sw_students">Nos auditeurs</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       </ul>
     </div>
-    <a class="sw-drawer-link" href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
     <a class="sw-drawer-link" href="mediatheque.html"><span data-i18n="nav_media">Médiathèque</span></a>
     <a class="sw-drawer-link" href="faq.html"><span data-i18n="nav_faq">FAQ</span></a>
     <a class="sw-drawer-link" href="connexion.html"><span data-i18n="nav_ecampus">E-Campus</span></a>
@@ -109,94 +109,34 @@
   <div class="container">
     <div class="page-hero-inner">
       <h1>Catalogue des <span class="y">formations 2027</span></h1>
-      <p class="slide-text hero-in" style="--d:.3s">Un master professionnel LMD en dix parcours, des formations longues, des séminaires et des certificats exécutifs, conçus pour les cadres qui pilotent l'économie.</p>
-      <div class="btn-row hero-in" style="--d:.5s"><a href="#catalogue" class="cbtn cbtn-primary"><span>Voir le catalogue</span><span class="cbtn-ic"><i class="fa fa-arrow-down"></i></span></a><a href="espace-candidat.html" class="cbtn cbtn-glass">S'inscrire <i class="fa fa-paper-plane"></i></a></div>
+      <p class="slide-text hero-in" style="--d:.3s">Un master professionnel en dix parcours, des formations longues, des séminaires et des certificats exécutifs, conçus pour les cadres qui pilotent l'économie.</p>
+      <div class="btn-row hero-in" style="--d:.5s"><a href="#offres" class="cbtn cbtn-primary"><span>Choisir ma formation</span><span class="cbtn-ic"><i class="fa fa-arrow-down"></i></span></a><a href="contact.html?objet=Brochure%20des%20formations" class="cbtn cbtn-glass">Demander la brochure <i class="fa fa-file-pdf"></i></a></div>
     </div>
-    <div class="hero-stats"><div class="hstat"><span class="hstat-ic"><i class="fa fa-graduation-cap"></i></span><strong>120</strong><small>crédits, master LMD</small></div><div class="hstat"><span class="hstat-ic"><i class="fa fa-layer-group"></i></span><strong>10</strong><small>parcours</small></div><div class="hstat"><span class="hstat-ic"><i class="fa fa-chalkboard-user"></i></span><strong>56</strong><small>séminaires</small></div><div class="hstat"><span class="hstat-ic"><i class="fa fa-award"></i></span><strong>10</strong><small>certificats exécutifs</small></div></div>
+    <div class="hero-stats"><a class="hstat" href="master-professionnel.html#programme" aria-label="120 crédits, master LMD : en savoir plus"><span class="hstat-ic"><i class="fa fa-graduation-cap"></i></span><strong>120</strong><small>crédits, master LMD</small></a><a class="hstat" href="master-professionnel.html#parcours" aria-label="10 parcours : en savoir plus"><span class="hstat-ic"><i class="fa fa-layer-group"></i></span><strong>10</strong><small>parcours</small></a><a class="hstat" href="seminaires.html#catalogue" aria-label="56 séminaires : en savoir plus"><span class="hstat-ic"><i class="fa fa-chalkboard-user"></i></span><strong>56</strong><small>séminaires</small></a><a class="hstat" href="certificats-executifs.html#certificats" aria-label="10 certificats exécutifs : en savoir plus"><span class="hstat-ic"><i class="fa fa-award"></i></span><strong>10</strong><small>certificats exécutifs</small></a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,70 720,40 C960,12 1200,6 1440,34 L1440,70 L0,70 Z" fill="#fff"/></svg>
 </section>
-<nav class="gs-subnav" aria-label="Dans cette page"><div class="container">
-  <a href="#apercu" class="active">Aperçu</a><a href="#catalogue">Catalogue</a><a href="#valeurs">Valeurs</a><a href="#benefices">Bénéfices</a><a href="#faq">FAQ</a>
-  <a href="espace-candidat.html" class="gs-subnav-cta">S'inscrire</a>
-</div></nav>
-<section class="sec " id="apercu">
+<nav class="fo-tabs" aria-label="Nos formations"><div class="container"><a href="formations.html" class="active" aria-current="page">Vue d'ensemble</a><a href="master-professionnel.html">Master professionnel</a><a href="formations-longues.html">Formations longues</a><a href="seminaires.html">Séminaires</a><a href="certificats-executifs.html">Certificats exécutifs</a><a href="espace-candidat.html" class="fo-tabs-cta">Candidater</a></div></nav>
+<section class="sec" id="offres">
   <div class="container">
-<div class="gs-overview">
-  <div class="reveal">
-    <span class="eyebrow">Catalogue des formations 2027</span>
-    <h2 class="h2">Découvrez notre <span class="hl">offre de formation</span></h2>
-    <p class="lead">Au GPE, chaque programme conjugue exigence académique, utilité pour l'action publique et ancrage dans les grands chantiers du pays.</p>
-    <p>Cadre de l'administration, professionnel du secteur privé ou candidat de la sous-région : le master professionnel, les formations longues, les séminaires de perfectionnement et les certificats exécutifs vous donnent les outils pour concevoir, financer et évaluer les politiques économiques.</p>
-    <div class="btn-row" style="margin-top:26px"><a href="#catalogue" class="cbtn cbtn-dark"><span>Voir le catalogue</span><span class="cbtn-ic"><i class="fa fa-arrow-down"></i></span></a><a href="contact.html?objet=Catalogue%20des%20formations" class="cbtn cbtn-line">Demander le catalogue (PDF) <i class="fa fa-file-pdf"></i></a></div>
-    <div class="gs-notice"><i class="fa fa-circle-info"></i><div><strong>Admissions.</strong> Les candidatures pour la 1re promotion du master professionnel (rentrée d'octobre 2027) ouvriront en 2027. <a href="candidatures.html">Suivre les candidatures</a></div></div>
-  </div>
-  <div class="gs-kpis reveal"><div class="gs-kpis-head"><small>L'offre 2027</small><span>En chiffres</span></div>
-    <div class="gs-kpi"><i class="fa fa-graduation-cap" aria-hidden="true"></i><strong>1</strong><span>master professionnel LMD de 120 crédits</span></div>
-    <div class="gs-kpi"><i class="fa fa-layer-group" aria-hidden="true"></i><strong><span data-count="10">10</span></strong><span>parcours de spécialisation</span></div>
-    <div class="gs-kpi"><i class="fa fa-hourglass-half" aria-hidden="true"></i><strong><span data-count="5">5</span></strong><span>formations longues de 8 à 20 semaines</span></div>
-    <div class="gs-kpi"><i class="fa fa-chalkboard-user" aria-hidden="true"></i><strong><span data-count="56">56</span></strong><span>séminaires de perfectionnement</span></div>
-    <div class="gs-kpi"><i class="fa fa-award" aria-hidden="true"></i><strong><span data-count="10">10</span></strong><span>certificats exécutifs</span></div>
-    <div class="gs-kpi"><i class="fa fa-user-tie" aria-hidden="true"></i><strong><span data-count="36">36</span></strong><span>formateurs</span></div>
-  </div>
-</div>
+<div class="sec-head sec-head-center reveal"><span class="eyebrow">Nos formations</span><h2 class="h2">Quatre façons de <span class="hl">vous former</span></h2><p class="lead">Choisissez selon votre objectif : un diplôme, une spécialisation en cours d'emploi ou un savoir-faire précis en quelques jours.</p></div>
+<div class="fo-offers"><article class="fo-offer reveal"><a href="master-professionnel.html" class="fo-offer-media" tabindex="-1" aria-hidden="true"><img src="assets/img/freepik/master.jpg" alt="" loading="lazy"><span class="fo-offer-tag">Diplômant</span></a><div class="fo-offer-body"><h3><a href="master-professionnel.html">Master professionnel LMD</a></h3><p>Deux ans, 120 crédits, délivré par l'Université de Kinshasa. Un socle commun puis l'un des dix parcours de spécialisation.</p><ul class="fo-facts"><li><i class="fa fa-clock"></i>2 ans</li><li><i class="fa fa-layer-group"></i>10 parcours</li><li><i class="fa fa-calendar-check"></i>Rentrée oct. 2027</li></ul><div class="fo-offer-cta"><a href="master-professionnel.html" class="cbtn cbtn-dark"><span>Découvrir le master</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a><a href="espace-candidat.html" class="cbtn cbtn-line">Candidater <i class="fa fa-arrow-right"></i></a></div></div></article><article class="fo-offer reveal"><a href="formations-longues.html" class="fo-offer-media" tabindex="-1" aria-hidden="true"><img src="assets/img/freepik/cadres.jpg" alt="" loading="lazy"><span class="fo-offer-tag">Formation continue</span></a><div class="fo-offer-body"><h3><a href="formations-longues.html">Formations longues</a></h3><p>Cinq programmes de 8 à 20 semaines pour les cadres en poste qui veulent maîtriser un domaine sans quitter leur fonction.</p><ul class="fo-facts"><li><i class="fa fa-hourglass-half"></i>8 à 20 semaines</li><li><i class="fa fa-list-ol"></i>5 programmes</li><li><i class="fa fa-user-tie"></i>Cadres en poste</li></ul><div class="fo-offer-cta"><a href="formations-longues.html" class="cbtn cbtn-dark"><span>Découvrir</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a><a href="contact.html?objet=Formations%20longues" class="cbtn cbtn-line">Être informé <i class="fa fa-arrow-right"></i></a></div></div></article><article class="fo-offer reveal"><a href="seminaires.html" class="fo-offer-media" tabindex="-1" aria-hidden="true"><img src="assets/img/freepik/presentation.jpg" alt="" loading="lazy"><span class="fo-offer-tag">Formation continue</span></a><div class="fo-offer-body"><h3><a href="seminaires.html">Séminaires de perfectionnement</a></h3><p>Des formats courts pour actualiser vos compétences, ouverts à l'inscription individuelle ou organisés sur commande pour une institution.</p><ul class="fo-facts"><li><i class="fa fa-chalkboard-user"></i>56 séminaires</li><li><i class="fa fa-bolt"></i>Formats courts</li><li><i class="fa fa-circle-dot"></i>Dès mars 2027</li></ul><div class="fo-offer-cta"><a href="seminaires.html" class="cbtn cbtn-dark"><span>Découvrir</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a><a href="contact.html?objet=S%C3%A9minaires" class="cbtn cbtn-line">Demander le calendrier <i class="fa fa-arrow-right"></i></a></div></div></article><article class="fo-offer reveal"><a href="certificats-executifs.html" class="fo-offer-media" tabindex="-1" aria-hidden="true"><img src="assets/img/freepik/certificats.jpg" alt="" loading="lazy"><span class="fo-offer-tag">Formation continue</span></a><div class="fo-offer-body"><h3><a href="certificats-executifs.html">Certificats exécutifs</a></h3><p>Dix certificats de trois à dix jours, centrés sur un savoir-faire précis, pour les cadres et les équipes des institutions et des entreprises.</p><ul class="fo-facts"><li><i class="fa fa-award"></i>10 certificats</li><li><i class="fa fa-clock"></i>3 à 10 jours</li><li><i class="fa fa-circle-dot"></i>Dès mars 2027</li></ul><div class="fo-offer-cta"><a href="certificats-executifs.html" class="cbtn cbtn-dark"><span>Voir les certificats</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a><a href="contact.html?objet=Certificats%20ex%C3%A9cutifs" class="cbtn cbtn-line">Demander un programme <i class="fa fa-arrow-right"></i></a></div></div></article></div>
+<div class="gs-notice"><i class="fa fa-circle-info"></i><div><strong>Admissions.</strong> Les candidatures pour la 1re promotion du master professionnel (rentrée d'octobre 2027) ouvriront en 2027. <a href="candidatures.html">Suivre les candidatures</a></div></div>
   </div>
 </section>
-<section class="sec bg-grid" id="catalogue">
+<section class="sec bg-grid" id="comparer">
   <div class="container">
-<div class="gs-head reveal"><div><span class="eyebrow">Catalogue 2027</span><h2 class="h2">Nos <span class="hl">programmes</span></h2></div></div>
-<div class="gs-filters reveal" data-filters="#cat-scope" role="group" aria-label="Filtrer le catalogue">
-  <button class="active" data-filter="all">Tous</button><button data-filter="master">Master professionnel <small>11</small></button><button data-filter="longues">Formations longues <small>5</small></button><button data-filter="seminaires">Séminaires <small>56</small></button><button data-filter="certificats">Certificats exécutifs <small>10</small></button>
-</div>
-<div id="cat-scope">
-  <div class="gs-group" data-cat="master">
-    <div class="gs-group-head"><div><small>Formation diplômante</small><h3>Master professionnel LMD · 120 crédits</h3></div><a href="candidatures.html" class="cbtn cbtn-line">Candidater <i class="fa fa-paper-plane"></i></a></div>
-    <p class="gs-group-intro">Mention « Gestion des politiques économiques et des projets structurants », délivré par l'Université de Kinshasa. Master 1 : socle commun ; Master 2 : l'un des dix parcours, un stage de huit semaines et un mémoire sous forme de note de politique.</p>
-    <div class="gs-item reveal"><span class="gs-item-n">M1</span><div><h4>Master 1 · Socle commun (60 crédits)</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>1 an</span><span><i class="fa fa-book-open"></i>Macroéconomie, finances publiques, économétrie, données et IA, droit, leadership, anglais</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="#master">Le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P1</span><div><h4>Gestion de la politique économique</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/gestion-de-la-politique-economique.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P2</span><div><h4>Finances publiques et gestion budgétaire par programme</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/finances-publiques.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P3</span><div><h4>Passation des marchés publics</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/passation-des-marches-publics.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P4</span><div><h4>Partenariats public-privé et financement des infrastructures</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/ppp-et-infrastructures.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P5</span><div><h4>Économie de l&#x27;énergie et des grands projets</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/energie-et-grands-projets.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P6</span><div><h4>Économie des transports, logistique et corridors</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/transports-logistique-corridors.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P7</span><div><h4>Numérique, IA et transformation de l&#x27;administration publique</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/numerique-ia-administration.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P8</span><div><h4>Économie minière, minerais critiques et industrialisation</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/mines-et-minerais-critiques.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P9</span><div><h4>Gouvernance économique environnementale</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/gouvernance-environnementale.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">P10</span><div><h4>Intelligence économique et ingénierie financière</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>Master 2 · Semestres 3 et 4</span><span><i class="fa fa-book-open"></i>30 crédits de parcours + stage et mémoire</span><span><i class="fa fa-coins"></i>Frais : grille publiée à l'ouverture des candidatures</span></div></div><div class="gs-item-links"><a href="formations/intelligence-economique-ingenierie-financiere.html">Voir le parcours <i class="fa fa-arrow-right"></i></a></div></div>
-  </div>
-  <div class="gs-group" data-cat="longues">
-    <div class="gs-group-head"><div><small>Formation continue</small><h3>Formations longues</h3></div></div>
-    <div class="gs-item reveal gs-ph"><span class="gs-item-n">—</span><div><h4>Cinq formations longues (intitulés à publier)</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>8 à 20 semaines</span><span><i class="fa fa-user-tie"></i>Cadres en poste</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Formations%20longues">Être informé <i class="fa fa-arrow-right"></i></a></div></div><p class="gs-group-intro">Les intitulés, durées et dates des cinq formations longues seront publiés avec le calendrier 2027.</p>
-  </div>
-  <div class="gs-group" data-cat="seminaires">
-    <div class="gs-group-head"><div><small>Formation continue</small><h3>Séminaires de perfectionnement</h3></div></div>
-    <div class="gs-item reveal gs-ph"><span class="gs-item-n">—</span><div><h4>56 séminaires de perfectionnement (catalogue à publier)</h4><div class="gs-item-meta"><span class=gs-live><i class="fa fa-circle-dot"></i>Début en mars 2027</span><span><i class="fa fa-clock"></i>Formats courts</span><span><i class="fa fa-building"></i>Sur commande pour les institutions</span></div></div><div class="gs-item-links"><a href="contact.html?objet=S%C3%A9minaires">Demander le calendrier <i class="fa fa-arrow-right"></i></a></div></div><p class="gs-group-intro">Le catalogue détaillé des séminaires sera publié avant leur lancement en mars 2027.</p>
-  </div>
-  <div class="gs-group" data-cat="certificats">
-    <div class="gs-group-head"><div><small>Formation continue</small><h3>Certificats exécutifs</h3></div><a href="contact.html?objet=Formation%20sur%20mesure" class="cbtn cbtn-line">Formation sur mesure <i class="fa fa-arrow-right"></i></a></div>
-    <p class="gs-group-intro">De trois à dix jours, pour les cadres en poste et les équipes des institutions et des entreprises.</p>
-    <div class="gs-item reveal"><span class="gs-item-n">01</span><div><h4>Passation des marchés publics : procédures et outils électroniques</h4><div class="gs-item-meta"><span class=gs-live><i class="fa fa-circle-dot"></i>Premières sessions · mars 2027</span><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Passation des marchés publics : procédures et outils électro">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">02</span><div><h4>IA générative et productivité de l&#x27;administration</h4><div class="gs-item-meta"><span class=gs-live><i class="fa fa-circle-dot"></i>Premières sessions · mars 2027</span><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=IA générative et productivité de l'administration">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">03</span><div><h4>Structurer et négocier un PPP</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Structurer et négocier un PPP">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">04</span><div><h4>Budget-programme et PAP-CDMT</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Budget-programme et PAP-CDMT">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">05</span><div><h4>Programmation financière et cadrage macroéconomique</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Programmation financière et cadrage macroéconomique">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">06</span><div><h4>Économie et gouvernance des corridors</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Économie et gouvernance des corridors">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">07</span><div><h4>Financement des projets énergétiques</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Financement des projets énergétiques">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">08</span><div><h4>Leadership et conduite du changement dans le secteur public</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Leadership et conduite du changement dans le secteur public">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">09</span><div><h4>Sauvegardes environnementales et finance climatique</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Sauvegardes environnementales et finance climatique">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div><div class="gs-item reveal"><span class="gs-item-n">10</span><div><h4>Intelligence économique et ingénierie financière</h4><div class="gs-item-meta"><span><i class="fa fa-clock"></i>3 à 10 jours</span><span><i class="fa fa-coins"></i>Tarif sur demande</span></div></div><div class="gs-item-links"><a href="contact.html?objet=Intelligence économique et ingénierie financière">Demander le programme <i class="fa fa-arrow-right"></i></a></div></div>
-  </div>
-</div>
-  </div>
-</section>
-<section class="sec" id="master">
-  <div class="container">
-    <div class="sec-head sec-head-row reveal"><div><span class="eyebrow">Master LMD</span><h2 class="h2">Le master GPE <span class="hl">en deux ans</span></h2><p class="lead">Mention « Gestion des politiques économiques et des projets structurants » : un socle commun, puis la spécialisation qui correspond à votre métier.</p></div><div class="btn-row"><a href="admission.html" class="cbtn cbtn-dark"><span>Conditions d&#x27;admission</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a></div></div>
-    <div class="grid g2">
-      <div class="master-card reveal">
-        <div class="mc-head"><h3>Master 1</h3><span class="badge badge-pale">Socle commun · 60 crédits</span></div>
-        <p class="mc-sub">Les fondamentaux de la décision économique.</p>
-        <ul class="dot-list">
-          <li>Macroéconomie appliquée et programmation financière</li>
-          <li>Finances publiques et gouvernance budgétaire</li>
-          <li>Économétrie et évaluation d'impact</li>
-          <li>Science des données et IA pour les politiques publiques</li>
-          <li>Droit économique, leadership public et anglais</li>
-        </ul>
-      </div>
-      <div class="master-card dark reveal">
-        <div class="mc-head"><h3>Master 2</h3><span class="badge badge-gold">Spécialisation · 60 crédits</span></div>
-        <p class="mc-sub">L'un des dix parcours, un stage et une note de politique.</p>
-        <ul class="dot-list">
-          <li>Semestre 3 : les modules de votre parcours <em>(30 crédits)</em></li>
-          <li>Semestre 4 : modules avancés et évaluation des politiques publiques</li>
-          <li>Stage de huit semaines en administration ou en entreprise</li>
-          <li>Mémoire sous forme de note de politique, devant un jury mixte</li>
-        </ul>
-      </div>
-    </div>
-    <div class="formats reveal"><div><i class="fa fa-people-group"></i>Sessions intensives en présentiel</div><div><i class="fa fa-laptop"></i>Modules en ligne</div><div><i class="fa fa-moon"></i>Cours du soir et du samedi</div><div><i class="fa fa-language"></i>Anglais à chaque semestre</div></div>
+<div class="sec-head sec-head-center reveal"><span class="eyebrow">Comparer</span><h2 class="h2">Quelle formation <span class="hl">pour vous ?</span></h2></div>
+<div class="fo-compare reveal" role="region" aria-label="Comparer les formations" tabindex="0"><table>
+<thead><tr><th scope="col"></th><th scope="col"><a href="master-professionnel.html">Master professionnel</a></th><th scope="col"><a href="formations-longues.html">Formations longues</a></th><th scope="col"><a href="seminaires.html">Séminaires</a></th><th scope="col"><a href="certificats-executifs.html">Certificats exécutifs</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Pour qui</th><td>Titulaires d'une licence, cadres du public et du privé</td><td>Cadres en poste</td><td>Cadres et agents, inscription individuelle ou d'équipe</td><td>Cadres, équipes d'institutions et d'entreprises</td></tr>
+<tr><th scope="row">Durée</th><td>2 ans</td><td>8 à 20 semaines</td><td>Quelques jours</td><td>3 à 10 jours</td></tr>
+<tr><th scope="row">Validation</th><td>Diplôme de master LMD (120 crédits)</td><td>Attestation du GPE</td><td>Attestation de participation</td><td>Certificat exécutif</td></tr>
+<tr><th scope="row">Démarrage</th><td>Octobre 2027</td><td>Calendrier 2027</td><td>Mars 2027</td><td>Mars 2027</td></tr>
+<tr><th scope="row">Frais</th><td>Grille publiée à l'ouverture des candidatures</td><td>Sur demande</td><td>Sur devis</td><td>Sur devis</td></tr>
+<tr class="fo-compare-cta"><th scope="row"></th><td><a href="espace-candidat.html">Candidater</a></td><td><a href="contact.html?objet=Formations%20longues">Être informé</a></td><td><a href="contact.html?objet=S%C3%A9minaires">Demander le calendrier</a></td><td><a href="contact.html?objet=Certificats%20ex%C3%A9cutifs">Demander un programme</a></td></tr>
+</tbody></table></div>
   </div>
 </section>
 <section class="sec bg-cream" id="valeurs">
@@ -210,19 +150,7 @@
 </div>
   </div>
 </section>
-<section class="sec on-dark masterclass bg-photo" id="benefices">
-  <div class="sec-bg" aria-hidden="true"><img src="assets/img/freepik/reunion.jpg" alt="" loading="lazy"></div>
-  <div class="container">
-    <div class="gs-head reveal"><div><span class="eyebrow">Bénéfices</span><h2 class="h2">Ce que vous <span class="hl">en retirez</span></h2><p class=lead>Des formations adaptées aux enjeux actuels et futurs du pays, qui développent :</p></div></div>
-    <div class="gs-benefits">
-      <div class="gs-benefit reveal"><b>01</b><h3>Des compétences opérationnelles</h3><p>Un projet commandé par un ministère ou une entreprise à chaque semestre.</p></div>
-      <div class="gs-benefit reveal"><b>02</b><h3>Une expérience de terrain</h3><p>Un stage de huit semaines en administration ou en entreprise.</p></div>
-      <div class="gs-benefit reveal"><b>03</b><h3>Un esprit critique</h3><p>Une note de politique soutenue devant universitaires et praticiens.</p></div>
-      <div class="gs-benefit reveal"><b>04</b><h3>Un leadership engagé</h3><p>Leadership public, négociation et anglais à chaque semestre.</p></div>
-    </div>
-  </div>
-</section>
-<section class="sec " id="faq">
+<section class="sec" id="faq">
   <div class="container">
 <div style="max-width:960px;margin:0 auto"><div class="gs-head reveal"><div><span class="eyebrow">FAQ</span><h2 class="h2">Questions <span class=hl>fréquentes</span></h2></div><a href="faq.html" class="gs-more">Toutes les questions <i class="fa fa-arrow-right"></i></a></div><div class="reveal"><div class="acc-item"><button class="acc-q" aria-expanded="false">Puis-je suivre le master en travaillant ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">Oui : sessions intensives en présentiel, modules en ligne, cours du soir et du samedi ; la seconde année peut être étalée.</div></div><div class="acc-item"><button class="acc-q" aria-expanded="false">Quand choisit-on son parcours ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">Vous indiquez un parcours souhaité dès la pré-candidature. La spécialisation commence en deuxième année, après le socle commun du master 1.</div></div><div class="acc-item"><button class="acc-q" aria-expanded="false">Quelle est la durée du master ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">Deux ans et 120 crédits : un Master 1 de socle commun (60 crédits), puis un Master 2 de spécialisation (60 crédits) avec un stage de huit semaines et un mémoire-note de politique.</div></div><div class="acc-item"><button class="acc-q" aria-expanded="false">Combien coûtent les formations ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">Les masters auront des frais différenciés (public, privé, international) ; la grille sera publiée à l'ouverture des candidatures. Les certificats exécutifs et les séminaires sont proposés sur devis.</div></div><div class="acc-item"><button class="acc-q" aria-expanded="false">Quand commencent les formations courtes ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">Les séminaires de perfectionnement et les premiers certificats exécutifs débutent en mars 2027.</div></div><div class="acc-item"><button class="acc-q" aria-expanded="false">Comment candidater ?<span class="pm"><i class="fa fa-plus"></i></span></button><div class="acc-a">En ligne, depuis l'<a href="espace-candidat.html">espace candidat</a>. Voir la page <a href="candidatures.html">Candidatures</a>.</div></div></div></div>
   </div>
@@ -230,8 +158,8 @@
 <section class="sec sec-tight">
   <div class="container">
 <div class="gs-cta reveal">
-  <div><h2>Souhaitez-vous en savoir davantage ?</h2><p>Créez votre espace candidat : quelques questions suffisent pour vérifier votre éligibilité et recevoir les informations sur le programme qui vous intéresse.</p></div>
-  <div class="btn-row"><a href="espace-candidat.html" class="cbtn cbtn-primary"><span>Inscrivez-vous aujourd'hui</span><span class="cbtn-ic"><i class="fa fa-paper-plane"></i></span></a><a href="contact.html?objet=Catalogue%20des%20formations" class="cbtn cbtn-line">Demander le catalogue <i class="fa fa-file-pdf"></i></a></div>
+  <div><h2>Besoin d'un conseil pour choisir ?</h2><p>Décrivez votre poste et votre objectif : l'équipe pédagogique vous oriente vers la formation adaptée et vous envoie la brochure.</p></div>
+  <div class="btn-row"><a href="espace-candidat.html" class="cbtn cbtn-primary"><span>Créer mon espace candidat</span><span class="cbtn-ic"><i class="fa fa-paper-plane"></i></span></a><a href="contact.html?objet=Orientation%20formations" class="cbtn cbtn-line">Nous contacter <i class="fa fa-envelope"></i></a></div>
 </div>
   </div>
 </section>
@@ -253,7 +181,7 @@
     </div>
     <div>
       <h3>Liens utiles</h3>
-      <ul class="footer-links gs-foot-links"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="evenements.html">Événements</a></li><li><a href="a-propos.html">GPE</a></li><li><a href="candidatures.html">Auditeurs</a></li><li><a href="blog.html">Blog</a></li><li><a href="mediatheque.html">Médiathèque</a></li><li><a href="faq.html">FAQ</a></li><li><a href="connexion.html">E-Campus</a></li></ul>
+      <ul class="footer-links gs-foot-links"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="evenements.html">Événements</a></li><li><a href="a-propos.html">GPE</a></li><li><a href="candidatures.html">Auditeurs</a></li><li><a href="blog.html">Actualités</a></li><li><a href="mediatheque.html">Médiathèque</a></li><li><a href="faq.html">FAQ</a></li><li><a href="connexion.html">E-Campus</a></li></ul>
     </div>
     <div>
       <h3>Le GPE</h3>
@@ -294,5 +222,7 @@
 <script src="js/structure.js?v=20261208b"></script>
 <script src="js/chatbot.js?v=20261208b"></script>
 <script src="js/sw-menu.js?v=20261212"></script>
+<script src="js/formations.js?v=20261212h"></script>
+<script src="js/fo-search.js?v=20261214"></script>
 </body>
 </html>
