@@ -1,0 +1,45 @@
+/* Documents officiels du GPE : écran et papier A4 */
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #F5F2EB; color: #000; font: 400 13px/1.5 'Lexend', system-ui, sans-serif; }
+.bar { display: flex; justify-content: flex-end; gap: 10px; max-width: 210mm; margin: 0 auto; padding: 18px 12px; }
+.bar button { height: 42px; padding: 0 18px; border: 1px solid #000; background: #fff; font: inherit; cursor: pointer; }
+.bar .dark { background: #000; color: #fff; }
+.page { max-width: 210mm; margin: 0 auto 40px; padding: 14mm; background: #fff; overflow-x: auto; }
+.wide .page, .wide .bar { max-width: 297mm; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 18px; text-align: center; padding-bottom: 12px; border-bottom: 2px solid #D35145; }
+.head img { height: 64px; width: 64px; object-fit: contain; }
+.head strong { display: block; font-size: 17px; font-weight: 500; }
+.head span { display: block; font-size: 12px; }
+h1 { font-size: 20px; font-weight: 500; text-align: center; margin: 22px 0 18px; }
+.draft { text-align: center; color: #D35145; margin: -8px 0 16px; }
+.infos { display: grid; grid-template-columns: 170px 1fr; margin: 0 0 18px; }
+.infos dt, .infos dd { margin: 0; padding: 5px 0; }
+.infos dt { color: #6C6C6C; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; vertical-align: middle; font-weight: 400; }
+thead th { background: #F5F2EB; font-weight: 500; }
+th small { display: block; font-weight: 300; }
+.c { text-align: center; }
+.ue td, .ue th { font-weight: 500; background: #F5F2EB; }
+.sum { width: 60%; margin-left: auto; }
+.sum td { text-align: right; }
+.grid { font-size: 11px; }
+.grid th, .grid td { padding: 4px 5px; }
+.low { font-weight: 600; }
+.nb { font-size: 11px; color: #6C6C6C; }
+.sign { display: flex; justify-content: space-between; gap: 24px; margin: 34px 0 30px; text-align: center; break-inside: avoid; }
+.sign div { flex: 1; }
+.sign span { display: block; margin-bottom: 56px; }
+.sign strong { font-weight: 500; }
+footer { font-size: 10.5px; color: #6C6C6C; text-align: center; }
+tr { break-inside: avoid; }
+td:first-child { white-space: nowrap; }
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar { display: none; }
+  .page { margin: 0; padding: 0; max-width: none !important; overflow: visible; }
+}
+@media (max-width: 640px) { .page { padding: 18px; } .infos { grid-template-columns: 1fr; } .infos dt { padding-bottom: 0; } .sum { width: 100%; } .sign { flex-direction: column; } .sign span { margin-bottom: 26px; }
+  table:not(.sum) { display: block; overflow-x: auto; border: 0; }
+  .page > table:not(.grid):not(.sum) { font-size: 11px; } .page > table:not(.grid):not(.sum) :is(th, td) { padding: 5px 4px; } .head img { width: 46px; height: 46px; } }

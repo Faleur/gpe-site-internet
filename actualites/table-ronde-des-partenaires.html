@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../css/structure.css?v=20261208b">
   <link rel="stylesheet" href="../css/chatbot.css">
   <script>window.GPE_BASE = "../";</script>
-<link rel="stylesheet" href="../css/sw-menu.css?v=20261212">
+<link rel="stylesheet" href="../css/sw-menu.css?v=20261214">
 </head>
 <body class="home inner">
 <a class="sr-only" href="#contenu">Aller au contenu</a>
@@ -26,6 +26,7 @@
       <a class="sw-link" href="../index.html"><span data-i18n="nav_home">Accueil</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="gpe" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <a class="sw-link" href="../formations.html"><span data-i18n="nav_formations">Formations</span></a>
+      <a class="sw-link" href="../catalogue.php"><span data-i18n="nav_shop">Cours en ligne</span></a>
       <a class="sw-link is-current" href="../blog.html" aria-current="page"><span data-i18n="nav_news">Actualités</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="aud" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <span class="sw-sep" aria-hidden="true"></span>
@@ -34,6 +35,7 @@
       <a class="sw-link sw-direct" href="../connexion.html"><span data-i18n="nav_ecampus">E-Campus</span></a>
     </nav>
     <div class="sw-right">
+      <a class="sw-cart" href="../panier.php" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><span data-i18n="nav_cart">Panier</span><b data-cart-count hidden></b></a>
       <a class="sw-cta" href="../connexion.html"><span data-i18n="btn_login">Connexion</span></a>
       <div class="lang-dd lang-header">
         <button class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Choisir la langue"><span class="lang-current"><img class="flag" src="../assets/img/flag-fr.svg" alt="" width="22" height="16"><span>FR</span></span><i class="fa fa-chevron-down"></i></button>
@@ -82,6 +84,7 @@
       </ul>
     </div>
     <a class="sw-drawer-link" href="../formations.html"><span data-i18n="nav_formations">Formations</span></a>
+    <a class="sw-drawer-link" href="../catalogue.php"><span data-i18n="nav_shop">Cours en ligne</span></a>
     <a class="sw-drawer-link is-current" href="../blog.html" aria-current="page"><span data-i18n="nav_news">Actualités</span></a>
     <div class="sw-drawer-group">
       <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -165,7 +168,7 @@
     </div>
     <div>
       <h3>Liens utiles</h3>
-      <ul class="footer-links gs-foot-links"><li><a href="../index.html">Accueil</a></li><li><a href="../formations.html">Formations</a></li><li><a href="../evenements.html">Événements</a></li><li><a href="../a-propos.html">GPE</a></li><li><a href="../candidatures.html">Auditeurs</a></li><li><a href="../blog.html">Actualités</a></li><li><a href="../mediatheque.html">Médiathèque</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../connexion.html">E-Campus</a></li></ul>
+      <ul class="footer-links gs-foot-links"><li><a href="../index.html">Accueil</a></li><li><a href="../formations.html">Formations</a></li><li><a href="../catalogue.php">Cours en ligne</a></li><li><a href="../evenements.html">Événements</a></li><li><a href="../a-propos.html">GPE</a></li><li><a href="../candidatures.html">Auditeurs</a></li><li><a href="../blog.html">Actualités</a></li><li><a href="../mediatheque.html">Médiathèque</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../connexion.html">E-Campus</a></li></ul>
     </div>
     <div>
       <h3>Le GPE</h3>
@@ -185,6 +188,10 @@
         <li><i class="fa fa-location-dot"></i><span>Nos bureaux : Campus de Kinshasa (Lemba), Université de Kinshasa, Faculté des Sciences économiques et de gestion</span></li>
       </ul>
       <a href="../contact.html" class="btn btn-yellow btn-sm" data-i18n="btn_ecrire">Nous écrire</a>
+      <div class="footer-app">
+        <h3 data-i18n="f_app">Télécharger l'application</h3>
+        <span class="app-btn" data-app><i class="fa fa-mobile-screen-button" aria-hidden="true"></i><span><small>Application GPE</small><strong data-i18n="f_app_soon">Bientôt disponible</strong></span></span>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -207,5 +214,6 @@
 <script src="../js/structure.js?v=20261208b"></script>
 <script src="../js/chatbot.js?v=20261208b"></script>
 <script src="../js/sw-menu.js?v=20261212"></script>
+<script src="../js/boutique.js?v=20261214"></script>
 </body>
 </html>

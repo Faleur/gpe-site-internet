@@ -1,2 +1,75 @@
 [build]
   publish = "."
+
+# Netlify n'exécute pas PHP : les sources du back-office ne doivent jamais être servies.
+[[redirects]]
+  from = "/espace/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/sql/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/catalogue.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/commande.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/cours.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/index.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/paiement-test.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/paiement.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/panier.php"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404"
+  status = 404
+  force = true

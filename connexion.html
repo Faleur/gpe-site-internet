@@ -13,7 +13,13 @@
   <link rel="stylesheet" href="css/structure.css?v=20261208b">
   <link rel="stylesheet" href="css/chatbot.css">
   <script>window.GPE_BASE = "";</script>
-<link rel="stylesheet" href="css/sw-menu.css?v=20261212">
+<link rel="stylesheet" href="css/sw-menu.css?v=20261214">
+<style>
+html body #loginForm .field input{border-radius:0!important;background:#fff;border-color:#E6E1D6}
+html body #loginForm .field input:focus{border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+@media (max-width:980px){#loginForm{order:-1}}
+@media (max-width:640px){.page-hero .cbtn-glass,.hero-in .cbtn-glass{height:auto;min-height:54px;padding:12px 14px;white-space:normal;text-align:center;font-size:15px}}
+</style>
 </head>
 <body class="home inner">
 <a class="sr-only" href="#contenu">Aller au contenu</a>
@@ -26,6 +32,7 @@
       <a class="sw-link" href="index.html"><span data-i18n="nav_home">Accueil</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="gpe" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_gpe2">GPE</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <a class="sw-link" href="formations.html"><span data-i18n="nav_formations">Formations</span></a>
+      <a class="sw-link" href="catalogue.php"><span data-i18n="nav_shop">Cours en ligne</span></a>
       <a class="sw-link" href="blog.html"><span data-i18n="nav_news">Actualités</span></a>
       <button type="button" class="sw-link sw-trigger" data-sw-panel="aud" aria-expanded="false" aria-controls="sw-mega"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <span class="sw-sep" aria-hidden="true"></span>
@@ -34,6 +41,7 @@
       <a class="sw-link sw-direct is-current" href="connexion.html" aria-current="page"><span data-i18n="nav_ecampus">E-Campus</span></a>
     </nav>
     <div class="sw-right">
+      <a class="sw-cart" href="panier.php" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><span data-i18n="nav_cart">Panier</span><b data-cart-count hidden></b></a>
       <a class="sw-cta" href="connexion.html"><span data-i18n="btn_login">Connexion</span></a>
       <div class="lang-dd lang-header">
         <button class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Choisir la langue"><span class="lang-current"><img class="flag" src="assets/img/flag-fr.svg" alt="" width="22" height="16"><span>FR</span></span><i class="fa fa-chevron-down"></i></button>
@@ -56,7 +64,7 @@
           <div class="sw-mega-head"><span class="sw-mega-title" data-sw-i18n="sw_gpe_title">Le GPE</span><a class="sw-mega-cta" href="a-propos.html"><span data-sw-i18n="sw_gpe_cta">Découvrir le GPE</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
           <ul class="sw-mega-links">
             <li><a href="a-propos.html"><span class="sw-mega-label"><span data-sw-i18n="sw_about">À propos</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_about_d">Notre histoire depuis l'accord de Harare, notre mission et notre gouvernance.</span></a></li>
-            <li><a href="enseignants.html"><span class="sw-mega-label"><span data-sw-i18n="sw_teachers">Nos enseignants</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_teachers_d">Les universitaires et praticiens qui forment les auditeurs.</span></a></li>
+            <li><a href="enseignants.html"><span class="sw-mega-label"><span data-sw-i18n="sw_teachers">Nos enseignants</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_teachers_d">Les universitaires et praticiens qui forment les étudiants.</span></a></li>
             <li><a href="debouches.html"><span class="sw-mega-label"><span data-sw-i18n="sw_careers">Débouchés</span><svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="sw-mega-desc" data-sw-i18n="sw_careers_d">Les carrières ouvertes aux diplômés du GPE.</span></a></li>
           </ul>
         </div>
@@ -82,6 +90,7 @@
       </ul>
     </div>
     <a class="sw-drawer-link" href="formations.html"><span data-i18n="nav_formations">Formations</span></a>
+    <a class="sw-drawer-link" href="catalogue.php"><span data-i18n="nav_shop">Cours en ligne</span></a>
     <a class="sw-drawer-link" href="blog.html"><span data-i18n="nav_news">Actualités</span></a>
     <div class="sw-drawer-group">
       <button type="button" class="sw-drawer-head" aria-expanded="false"><span data-i18n="nav_auditeurs">Auditeurs</span><svg class="sw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -108,7 +117,7 @@
   <div class="container">
     <div class="page-hero-inner">
       <h1>Connexion à <span class="y">votre espace</span></h1>
-      <p class="slide-text hero-in" style="--d:.3s">Candidats, auditeurs, formateurs et équipe du GPE : un seul accès pour suivre une candidature, ses cours, ses devoirs et ses notes.</p>
+      <p class="slide-text hero-in" style="--d:.3s">Candidats, étudiants, professeurs et équipe du GPE : un seul accès pour suivre une candidature, ses cours, ses devoirs et ses notes.</p>
       <div class="btn-row hero-in" style="--d:.5s"><a href="espace/inscription.php" class="cbtn cbtn-glass">Pas encore de compte ? Créer mon espace <i class="fa fa-user-plus"></i></a></div>
     </div>
   </div>
@@ -120,13 +129,13 @@
       <span class="eyebrow">Espace GPE</span>
       <h2 class="h2">Tout votre parcours <span class="hl">au même endroit</span></h2>
       <p class="lead">Votre espace s'adapte à votre profil dès la connexion.</p>
-      <ul class="check-list"><li><span><b>Candidats</b> : suivre l'état de la pré-candidature, étape par étape</span></li><li><span><b>Auditeurs</b> : cours, supports, devoirs à rendre et notes</span></li><li><span><b>Formateurs</b> : publications, évaluations, corrections et carnet de notes</span></li></ul>
+      <ul class="check-list"><li><span><b>Candidats</b> : suivre l'état de la pré-candidature, étape par étape</span></li><li><span><b>Étudiants</b> : cours, supports, devoirs à rendre et notes</span></li><li><span><b>Professeurs</b> : publications, évaluations, corrections et carnet de notes</span></li></ul>
       <div class="btn-row"><a href="espace-candidat.html" class="cbtn cbtn-dark"><span>Déposer ma pré-candidature</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a></div>
     </div>
     <form class="form-card login-card reveal" id="loginForm" method="post" action="espace/login.php" novalidate>
       <span class="login-badge"><i class="fa fa-user-lock"></i></span>
       <h2 class="h2">Se connecter</h2>
-      <p class="lead" style="font-size:16px">Candidats : utilisez l'adresse de votre pré-candidature. Auditeurs et formateurs : celle communiquée par le GPE.</p>
+      <p class="lead" style="font-size:16px">Candidats : utilisez l'adresse de votre pré-candidature. Étudiants et professeurs : celle communiquée par le GPE.</p>
       <div class="field"><label for="l-email">Adresse électronique</label><input id="l-email" type="email" name="email" required autocomplete="email" placeholder="prenom.nom@exemple.cd"></div>
       <div class="field"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" name="mot_de_passe" required autocomplete="current-password"></div>
       <div class="login-row"><label class="consent"><input type="checkbox" name="souvenir"> Se souvenir de moi</label><a href="contact.html?objet=Candidature">Mot de passe oublié ?</a></div>
@@ -143,7 +152,7 @@
   var q = new URLSearchParams(location.search);
   function say(txt, ok) { m.className = 'form-msg ' + (ok ? 'ok' : 'err'); m.textContent = txt; }
   if (q.get('deconnecte')) say('Vous êtes déconnecté. À bientôt.', true);
-  if (q.get('retour')) say('Connectez-vous pour accéder à votre espace.', false);
+  if (q.get('retour')) say(q.get('retour') === 'paiement' ? 'Connectez-vous pour finaliser votre commande. Votre panier est conservé.' : 'Connectez-vous pour accéder à votre espace.', false);
   if (q.get('erreur')) say('Adresse électronique ou mot de passe incorrect.', false);
   f.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -156,7 +165,7 @@
         say(d.message, d.success);
         if (d.success && d.redirect) location.href = d.redirect; else btn.disabled = false;
       })
-      .catch(function () { btn.disabled = false; say('Le serveur ne répond pas. Vérifiez que WampServer est lancé.', false); });
+      .catch(function () { btn.disabled = false; say('Le serveur ne répond pas. Réessayez dans quelques minutes.', false); });
   });
 })();
 </script>
@@ -178,7 +187,7 @@
     </div>
     <div>
       <h3>Liens utiles</h3>
-      <ul class="footer-links gs-foot-links"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="evenements.html">Événements</a></li><li><a href="a-propos.html">GPE</a></li><li><a href="candidatures.html">Auditeurs</a></li><li><a href="blog.html">Actualités</a></li><li><a href="mediatheque.html">Médiathèque</a></li><li><a href="faq.html">FAQ</a></li><li><a href="connexion.html">E-Campus</a></li></ul>
+      <ul class="footer-links gs-foot-links"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="catalogue.php">Cours en ligne</a></li><li><a href="evenements.html">Événements</a></li><li><a href="a-propos.html">GPE</a></li><li><a href="candidatures.html">Étudiants</a></li><li><a href="blog.html">Actualités</a></li><li><a href="mediatheque.html">Médiathèque</a></li><li><a href="faq.html">FAQ</a></li><li><a href="connexion.html">E-Campus</a></li></ul>
     </div>
     <div>
       <h3>Le GPE</h3>
@@ -198,6 +207,10 @@
         <li><i class="fa fa-location-dot"></i><span>Nos bureaux : Campus de Kinshasa (Lemba), Université de Kinshasa, Faculté des Sciences économiques et de gestion</span></li>
       </ul>
       <a href="contact.html" class="btn btn-yellow btn-sm" data-i18n="btn_ecrire">Nous écrire</a>
+      <div class="footer-app">
+        <h3 data-i18n="f_app">Télécharger l'application</h3>
+        <span class="app-btn" data-app><i class="fa fa-mobile-screen-button" aria-hidden="true"></i><span><small>Application GPE</small><strong data-i18n="f_app_soon">Bientôt disponible</strong></span></span>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -220,5 +233,6 @@
 <script src="js/structure.js?v=20261208b"></script>
 <script src="js/chatbot.js?v=20261208b"></script>
 <script src="js/sw-menu.js?v=20261212"></script>
+<script src="js/boutique.js?v=20261214"></script>
 </body>
 </html>

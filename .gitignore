@@ -1,0 +1,27 @@
+# Accès et clés : à créer sur le serveur, jamais dans le dépôt
+espace/inc/db.local.php
+espace/inc/paiement.local.php
+*.local.php
+!*.local.exemple.php
+.env
+.env.*
+
+# Comptes et mots de passe
+espace/ACCES_ADMIN.md
+espace/COMPTES_TEST.md
+
+# Exports, journaux, sauvegardes de base
+*.log
+*.bak
+*.dump
+*.sql.gz
+dump*.sql
+export*.csv
+
+# Copies de travail
+backup_*/
+_reference_*/
+_build/
+netlify_deploy/
+.claude/
+*.zip

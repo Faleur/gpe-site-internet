@@ -26,7 +26,8 @@
     h1_partenaires: 'GPE cannot be reborn alone', h1_alumni: 'A network across fifteen countries',
     h1_actualites: 'News and events', h1_contact: "Let's talk about your project",
     nav_events: 'Events', nav_news: 'News', nav_gpe2: 'GPE', nav_auditeurs: 'Students', nav_blog: 'Blog', nav_media: 'Media library', nav_faq: 'FAQ', nav_ecampus: 'E-Campus',
-    f_legal: 'Legal notice', f_privacy: 'Privacy', f_access: 'Getting here', f_question: 'A question?'
+    f_legal: 'Legal notice', f_privacy: 'Privacy', f_access: 'Getting here', f_question: 'A question?',
+    f_app: 'Download the app', f_app_soon: 'Coming soon', nav_shop: 'Online courses', nav_cart: 'Cart'
   };
 
   function applyLang(lang) {
