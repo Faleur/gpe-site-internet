@@ -893,3 +893,21 @@ html body .gs-login-new a { color: #D35145; font-weight: 500; }
   html body .gs-login-photo { min-height: 260px; }
   html body .gs-login-card { padding: 34px 24px; }
 }
+
+/* ===== Mobile : marges et débordements (2026-12-23) ===== */
+@media (max-width: 1100px) {
+  html body .hm-offers-intro { padding-right: 24px; }
+}
+@media (max-width: 900px) {
+  html body .split, html body .split.split-aside, html body .gs-cta { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .split > *, html body .gs-cta > * { min-width: 0; }
+  html body .gs-cta .cbtn { white-space: normal; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  html body .hm-offers-intro p { font-size: 16.5px; line-height: 1.75; }
+}
+
+/* Robot de l'assistant au-dessus du badge Netlify (en ligne seulement) */
+html.has-nf-badge body .gpe-chat-launcher { bottom: 84px !important; }
+html.has-nf-badge body .gpe-chat-window { bottom: 184px; }
+@media (max-width: 640px) { html.has-nf-badge body .gpe-chat-window { bottom: 0; } }

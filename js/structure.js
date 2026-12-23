@@ -85,3 +85,8 @@
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-mt-tab')); }); });
   show(tabs[0].getAttribute('data-mt-tab'));
 })();
+
+/* Badge « Powered by Netlify » : on remonte le robot pour éviter le chevauchement (2026-12-23) */
+(function () {
+  if (document.querySelector('script[src*="/.netlify/scripts/hud"]')) document.documentElement.classList.add('has-nf-badge');
+})();

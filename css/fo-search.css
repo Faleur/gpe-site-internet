@@ -30,3 +30,20 @@ a.hstat { transition: transform .25s ease, border-color .3s ease; }
 .fo-step a:hover i { transform: translateX(4px); }
 .hstat-go { position: absolute; right: 16px; bottom: 16px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #111; color: #fff; font-size: 13px; transition: background .2s; }
 a.hstat:hover .hstat-go { background: #D35145; }
+
+/* ===== Bande de recherche visible (2026-12-23) ===== */
+.fo-search-strip { background: #F5F2EB; border-bottom: 1px solid #E6E1D6; }
+.fo-search-strip .container { position: relative; display: flex; align-items: center; gap: 22px; padding-top: 18px; padding-bottom: 18px; }
+.fo-search-label { margin: 0; flex-shrink: 0; font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #000; }
+.fo-search-strip .fo-search { flex: 1 1 auto; max-width: 720px; margin: 0; padding: 0; }
+.fo-search-strip .fo-search-field { height: 54px; padding: 0 18px; background: #fff; border: 1px solid #000; gap: 14px; }
+.fo-search-strip .fo-search-field:focus-within { border-color: #D35145; box-shadow: 0 0 0 3px rgba(211,81,69,.15); }
+.fo-search-strip .fo-search-field i { color: #D35145; font-size: 18px; }
+.fo-search-strip .fo-search-field input { font-size: 16px; }
+.fo-search-strip .fo-search { position: relative; }
+.fo-search-strip .fo-search-res { left: 0; right: 0; top: calc(100% + 6px); width: auto; z-index: 850; }
+@media (max-width: 900px) {
+  .fo-search-strip .container { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+  .fo-search-strip .fo-search { max-width: none; }
+  .fo-search-strip .fo-search-field { height: 50px; }
+}

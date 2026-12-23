@@ -11,11 +11,16 @@
   box.innerHTML = '<label class="fo-search-field"><i class="fa fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Rechercher une formation</span>' +
     '<input type="search" placeholder="Rechercher une formation…" autocomplete="off" aria-controls="foSearchRes" aria-expanded="false"></label>' +
     '<div class="fo-search-res" id="foSearchRes" role="listbox" hidden></div>';
-  var mq = window.matchMedia('(max-width: 900px)');
-  var place = function () { if (mq.matches) nav.parentNode.insertBefore(box, nav); else nav.appendChild(box); };
-  place(); if (mq.addEventListener) mq.addEventListener('change', place);
+  /* Bande de recherche dédiée, sous les onglets (2026-12-23) */
+  var strip = document.createElement('div');
+  strip.className = 'fo-search-strip';
+  strip.innerHTML = '<div class="container"><p class="fo-search-label">Trouver une formation</p></div>';
+  var tabs = nav.parentNode;
+  tabs.parentNode.insertBefore(strip, tabs.nextSibling);
+  strip.firstChild.appendChild(box);
   var input = box.querySelector('input'), res = box.querySelector('.fo-search-res');
-  nav.parentNode.appendChild(res);
+  input.placeholder = 'Ex. : finances, PPP, énergie…';
+  box.appendChild(res);
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cur = -1, items = [];
   function search(q) {
