@@ -1,5 +1,7 @@
+# Netlify construit la version statique du site (sans PHP, sans boutique) à chaque push sur main.
 [build]
-  publish = "."
+  command = "python3 _tools/build_netlify.py"
+  publish = "netlify_deploy_new"
 
 # Netlify n'exécute pas PHP : les sources du back-office ne doivent jamais être servies.
 [[redirects]]

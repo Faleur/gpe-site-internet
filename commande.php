@@ -19,7 +19,8 @@ $paid = $m['statut'] === 'Payée';
 if ($paid) panier_set(array_diff(panier_ids(), array_map('intval', array_column($l, 'cours_id'))));
 [$ic, $h, $txt] = [
     'Payée' => ['fa-circle-check', 'Inscription confirmée', 'Votre paiement est confirmé. Vos cours sont ouverts dans votre espace personnel.'],
-    'En attente' => ['fa-clock', 'Paiement en attente', 'Nous attendons la confirmation du prestataire. Si vous venez de payer, actualisez cette page dans quelques instants.'],
+    'En attente' => $m['moyen'] === 'especes' ? ['fa-money-bill-wave', 'Commande enregistrée', 'Réglez le montant ci-dessous en espèces au secrétariat du GPE, en indiquant la référence de la commande. Vos cours s\'ouvriront dans votre espace dès que le GPE aura enregistré votre paiement.']
+        : ['fa-clock', 'Paiement en attente', 'Nous attendons la confirmation du prestataire. Si vous venez de payer, actualisez cette page dans quelques instants.'],
     'À vérifier' => ['fa-clock', 'Paiement en cours de vérification', 'Le prestataire nous a signalé votre paiement. Le GPE le vérifie avant d\'ouvrir vos cours.'],
     'Échouée' => ['fa-circle-xmark', 'Le paiement n\'a pas abouti', 'Votre panier est conservé : vous pouvez réessayer ou choisir un autre moyen de paiement.'],
     'Annulée' => ['fa-circle-xmark', 'Commande annulée', 'Cette commande a été annulée.'],
@@ -29,13 +30,14 @@ site_start($h, '', false);
 shop_head($paid ? 'Merci !' : 'Votre commande', '', [['Catalogue', 'catalogue.php'], ['Confirmation', '']]);
 ?>
 <section class="shop-sec"><div class="container shop-narrow">
-  <?php etapes($paid ? 4 : 3); ?>
+  <?php etapes($paid || $m['moyen'] === 'especes' ? 4 : 3); ?>
   <div class="shop-block shop-result"><i class="fa <?= $ic ?>"></i><h2><?= e($h) ?></h2><p><?= e($txt) ?></p>
     <p class="shop-line"><span>Référence</span><b><?= e($m['reference']) ?></b></p>
     <?php foreach ($l as $x): ?><p class="shop-line"><span><?= e($x['titre']) ?></span><span><?= e(prix($x['prix'])) ?></span></p><?php endforeach; ?>
     <p class="shop-line total"><span>Total</span><b><?= e(prix($m['total'])) ?></b></p>
     <p class="shop-actions center"><?php if ($paid): ?><a class="shop-btn" href="espace/mes-cours.php">Ouvrir mes cours</a><a class="shop-btn line" href="espace/mes-commandes.php?ref=<?= e($m['reference']) ?>">Voir le reçu</a>
       <?php elseif ($m['statut'] === 'Échouée'): ?><a class="shop-btn" href="<?= panier_ids() ? 'paiement.php' : 'catalogue.php' ?>">Réessayer</a><a class="shop-btn line" href="contact.html">Demander de l'aide</a>
+      <?php elseif ($m['statut'] === 'En attente' && $m['moyen'] === 'especes'): ?><a class="shop-btn" href="espace/mes-commandes.php">Mes commandes</a><a class="shop-btn line" href="contact.html">Où se trouve le secrétariat ?</a>
       <?php elseif ($m['statut'] === 'En attente'): ?><a class="shop-btn" href="commande.php?ref=<?= e($m['reference']) ?>">Actualiser</a><a class="shop-btn line" href="paiement.php">Revenir au paiement</a>
       <?php else: ?><a class="shop-btn" href="espace/mes-commandes.php">Mes commandes</a><?php endif; ?></p>
   </div>

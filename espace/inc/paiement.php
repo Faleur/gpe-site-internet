@@ -11,8 +11,19 @@
  * FreshPay : pas de documentation publique ; elle est remise avec le contrat. Le raccordement reste à écrire.
  */
 
-const PRESTATAIRES = ['simulation' => 'Simulation (essais, sans argent)', 'cinetpay' => 'CinetPay', 'maxicash' => 'MaxiCash'];
-const MOYENS = ['carte' => 'Carte bancaire', 'mobile' => 'Mobile Money'];
+const PRESTATAIRES = ['simulation' => 'Aucun pour l\'instant (espèces seulement)', 'cinetpay' => 'CinetPay', 'maxicash' => 'MaxiCash'];
+const MOYENS = ['especes' => 'Espèces au GPE', 'carte' => 'Carte bancaire', 'mobile' => 'Mobile Money'];
+const EN_LIGNE = ['carte', 'mobile'];
+/** Moyens utilisables : les espèces toujours ; carte et Mobile Money dès qu'un prestataire a ses clés. */
+function moyens_actifs(): array
+{
+    return pay_provider() !== 'simulation' && pay_missing(pay_provider()) === '' ? array_keys(MOYENS) : ['especes'];
+}
+/** En mode test, la boutique ne prend de commande que depuis cet ordinateur ou d'un administrateur. */
+function shop_open(): bool
+{
+    return !pay_test() || is_local() || (user()['role'] ?? '') === 'admin';
+}
 
 function pay_provider(): string
 {
@@ -21,7 +32,7 @@ function pay_provider(): string
 }
 function pay_test(): bool
 {
-    return param('paiement_mode', 'test') !== 'production' || pay_provider() === 'simulation';
+    return param('paiement_mode', 'test') !== 'production';
 }
 function pay_keys(string $p): array
 {

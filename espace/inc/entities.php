@@ -262,7 +262,7 @@ function entities(): array
             'title' => 'Commandes', 'one' => 'la commande', 'icon' => 'fa-receipt', 'table' => 'commandes', 'order' => 'id DESC', 'create' => false, 'edit' => false, 'delete' => false, 'notes' => true,
             'intro' => 'Achats de cours en ligne. Les commandes d\'essai n\'ont aucune valeur et ne comptent pas dans les encaissements.',
             'list' => ['reference' => 'Référence', 'client' => 'Client', 'total' => 'Total', 'moyen' => 'Moyen', 'statut' => 'Statut', 'test' => 'Essai', 'created_at' => 'Date'],
-            'search' => ['reference', 'client', 'email'], 'filters' => ['statut' => ['En attente', 'À vérifier', 'Payée', 'Échouée', 'Annulée', 'Remboursée'], 'test' => ['1' => 'Oui', '0' => 'Non']],
+            'search' => ['reference', 'client', 'email'], 'filters' => ['statut' => ['En attente', 'À vérifier', 'Payée', 'Échouée', 'Annulée', 'Remboursée'], 'moyen' => MOYENS, 'test' => ['1' => 'Oui', '0' => 'Non']],
             'fmt' => ['total' => 'prix', 'statut' => 'badge', 'test' => 'bool', 'created_at' => 'datetime'],
             'fields' => [
                 'reference' => ['Référence', 'text'], 'statut' => ['Statut', 'select', ['En attente', 'À vérifier', 'Payée', 'Échouée', 'Annulée', 'Remboursée']], 'client' => ['Client', 'text'], 'email' => ['Adresse électronique', 'email'],

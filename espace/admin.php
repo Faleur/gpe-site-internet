@@ -96,6 +96,7 @@ function dashboard(): void
     $todo = array_filter([
         [$n("SELECT COUNT(*) FROM candidatures WHERE statut = 'En attente'"), 'candidature(s) à examiner', 'admin.php?m=candidatures&f_statut=En+attente', 'fa-file-signature'],
         [$n("SELECT COUNT(*) FROM contacts WHERE statut IN ('Nouveau', 'En cours')"), 'message(s) à traiter', 'admin.php?m=contacts', 'fa-envelope'],
+        [$n("SELECT COUNT(*) FROM commandes WHERE statut = 'En attente' AND moyen = 'especes'"), 'commande(s) à régler en espèces', 'admin.php?m=commandes&f_moyen=especes&f_statut=' . urlencode('En attente'), 'fa-money-bill-wave'],
         [$n("SELECT COUNT(*) FROM commandes WHERE statut = 'À vérifier'"), 'paiement(s) à vérifier', 'admin.php?m=commandes&f_statut=' . urlencode('À vérifier'), 'fa-receipt'],
         [$n("SELECT COUNT(*) FROM avis_cours WHERE statut = 'En attente'"), 'avis de cours à relire', 'admin.php?m=avis_cours', 'fa-star'],
         [$n("SELECT COUNT(*) FROM sujets WHERE statut = 'soumis' AND annee_id = ?", [$an]), 'sujet(s) de mémoire sans directeur', 'memoires.php?statut=soumis', 'fa-book'],
@@ -144,7 +145,7 @@ function dashboard(): void
           <li><a href="admin.php?m=cours_ligne"><span>Cours publiés</span><b><?= $n('SELECT COUNT(*) FROM cours_ligne WHERE publiee = 1') ?></b></a></li>
           <li><a href="admin.php?m=commandes&f_statut=<?= urlencode('Payée') ?>&f_test=0"><span>Commandes payées</span><b><?= $n("SELECT COUNT(*) FROM commandes WHERE statut = 'Payée' AND test = 0") ?></b></a></li>
           <li><a href="admin.php?m=commandes&f_statut=<?= urlencode('Payée') ?>&f_test=0"><span>Montant encaissé</span><b><?= number_format((float)val("SELECT COALESCE(SUM(total), 0) FROM commandes WHERE statut = 'Payée' AND test = 0"), 2, ',', ' ') ?> USD</b></a></li>
-          <li><a href="admin.php?m=parametres"><span>Paiement en ligne</span><b><?= pay_test() ? 'Mode test' : (pay_open() ? 'Ouvert' : 'À configurer') ?></b></a></li>
+          <li><a href="admin.php?m=parametres"><span>Paiement</span><b><?= pay_test() ? 'Mode test' : (count(moyens_actifs()) > 1 ? 'Espèces et en ligne' : 'Espèces') ?></b></a></li>
         </ul>
       </section>
       <section class="panel">
@@ -579,7 +580,6 @@ function settings_page(): void
         elseif (!is_numeric($v['seuil_rachat']) || $v['seuil_rachat'] < 0 || $v['seuil_rachat'] > 10) flash('La note minimale de compensation doit être comprise entre 0 et 10.', 'err');
         elseif (!filter_var($v['email_expediteur'], FILTER_VALIDATE_EMAIL)) flash('Adresse d\'envoi invalide.', 'err');
         elseif (!isset(PRESTATAIRES[$v['paiement_prestataire']]) || !in_array($v['paiement_mode'], ['test', 'production'], true)) flash('Choisissez un prestataire et un mode de paiement.', 'err');
-        elseif ($v['paiement_prestataire'] === 'simulation' && $v['paiement_mode'] === 'production') flash('La simulation ne peut pas encaisser de vrais paiements. Choisissez un prestataire avant de passer en production.', 'err');
         elseif ($v['taux_cdf'] !== '' && (!is_numeric($v['taux_cdf']) || $v['taux_cdf'] <= 0)) flash('Le taux en francs congolais doit être un nombre positif.', 'err');
         elseif ($v['lien_application'] !== '' && !preg_match('~^https://[^\s]+$~', $v['lien_application'])) flash('Le lien de l\'application doit commencer par https://', 'err');
         elseif (!preg_match('~^https?://[^\s]+$~', $v['url_site'])) flash('L\'adresse du site doit commencer par https://', 'err');
@@ -616,8 +616,9 @@ function settings_page(): void
 function pay_notice(): string
 {
     $miss = pay_missing(pay_provider());
-    $txt = pay_provider() === 'simulation' ? 'Simulation active : les paiements sont fictifs, réservés à cet ordinateur et aux administrateurs. Sur le site en ligne, les visiteurs sont invités à écrire au GPE.'
-        : ($miss ? 'Paiement fermé : ' . $miss . '.' : (pay_test() ? 'Clés de test présentes. Les paiements d\'essai sont réservés aux administrateurs.' : 'Paiement ouvert au public.'));
+    $txt = 'Paiement en espèces au secrétariat : la commande reste « En attente » jusqu\'à ce qu\'un administrateur la valide. '
+        . (pay_provider() === 'simulation' ? 'Mobile Money et carte affichent « Disponible bientôt » tant qu\'aucun prestataire n\'est choisi.' : ($miss ? 'Mobile Money et carte restent fermés : ' . $miss . '.' : 'Mobile Money et carte sont ouverts.'))
+        . (pay_test() ? ' Mode test : seuls cet ordinateur et les administrateurs peuvent commander, et les commandes sont des essais.' : '');
     $ex = (int)val('SELECT COUNT(*) FROM cours_ligne WHERE publiee = 1 AND prix_exemple = 1');
     return '<p class="muted small" style="grid-column:1/-1;margin:0">' . e($txt) . ($ex ? ' ' . $ex . ' cours ont encore un prix d\'exemple : en production, ils s\'affichent « Prix sur demande » jusqu\'à confirmation dans leur fiche.' : '') . ' FreshPay n\'est pas proposé ici : sa documentation technique est remise avec le contrat.</p>';
 }
@@ -643,7 +644,7 @@ function extra_commande(array $m): void
       <div class="btn-row"><?php
         echo btn('mes-commandes.php?ref=' . $m['reference'], 'Voir le reçu', 'fa-receipt', 'btn btn-line');
         if (in_array($m['statut'], ['En attente', 'À vérifier', 'Échouée'], true)) {
-            echo $form('valider', 'Valider le paiement', 'Vérifiez d\'abord que l\'argent est bien arrivé. Les cours seront ouverts au client.', 'btn-dark');
+            echo $form('valider', $m['moyen'] === 'especes' ? 'Espèces reçues' : 'Valider le paiement', $m['moyen'] === 'especes' ? 'Confirmez que ' . prix($m['total']) . ' ont été reçus en espèces. Les cours seront ouverts au client.' : 'Vérifiez d\'abord que l\'argent est bien arrivé. Les cours seront ouverts au client.', 'btn-dark');
             echo $form('annuler', 'Annuler la commande', 'Le client ne pourra plus la payer.', 'btn-line');
         } elseif ($m['statut'] === 'Payée') echo $form('rembourser', 'Marquer remboursée', 'L\'accès aux cours sera fermé. Le remboursement lui-même se fait chez le prestataire de paiement.', 'btn-line');
       ?></div>

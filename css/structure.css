@@ -70,7 +70,7 @@
 
 /* ---------- Le GPE en chiffres ---------- */
 .gs-figures { background: var(--navy-deep); color: #fff; position: relative; overflow: hidden; }
-.gs-figures::before { content: ""; position: absolute; inset: 0; background: url('../assets/img/gpe-poignee-de-main.jpg') center/cover; opacity: .14; }
+.gs-figures::before { content: ""; position: absolute; inset: 0; background: url('../assets/img/freepik/cadres.jpg') center/cover; opacity: .14; }
 .gs-figures .container { position: relative; }
 .gs-figures .h2 { color: #fff; }
 .gs-fig-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.15); }
@@ -129,7 +129,7 @@
 
 /* ---------- Demande d'admission ---------- */
 .gs-admit { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
-.gs-admit::before { content: ""; position: absolute; inset: 0; background: url('../assets/img/gpe-discours-banniere.jpg') center 30%/cover; opacity: .22; }
+.gs-admit::before { content: ""; position: absolute; inset: 0; background: url('../assets/img/freepik/master.jpg') center 40%/cover; opacity: .22; }
 .gs-admit .container { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; padding-top: 80px; padding-bottom: 80px; }
 .gs-admit h2 { color: #fff; font-size: 40px; margin-bottom: 8px; }
 .gs-admit p { color: rgba(255,255,255,.85); font-size: 18px; }
@@ -503,9 +503,8 @@ main .btn-row, main .cbtn, main .btn, main nav, main .gs-subnav, main .chip, mai
    Retouches du 2026-12-08
    ========================================================================== */
 
-/* ---------- Police du menu (Lexend 400) partout ---------- */
-html body { font-family: 'Lexend', system-ui, sans-serif; font-weight: 400; }
-html body .footer, html body .mobile-sub a, html body .lang-list button small { font-weight: 400; }
+/* ---------- Police : Lexend, poids d'origine (300) rétabli le 2026-12-23 ---------- */
+html body { font-family: 'Lexend', system-ui, sans-serif; }
 html body input, html body select, html body textarea, html body button { font-family: 'Lexend', system-ui, sans-serif; }
 
 /* ---------- Menu : effet au défilement ---------- */
@@ -656,7 +655,7 @@ html body .newsletter .consent input { accent-color: #D35145; }
 /* ---------- Formations : intro « Catalogue 2027 » ---------- */
 .page-formations .gs-overview { grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
 html body.page-formations .gs-kpis { position: relative; overflow: hidden; grid-template-columns: repeat(2, 1fr); gap: 1px; padding: 0; border: 0; background: rgba(255,255,255,.12); box-shadow: 0 30px 70px rgba(0,0,0,.22); }
-.page-formations .gs-kpis::before { content: ""; position: absolute; inset: 0; background: #000000 url('../assets/img/gpe-poignee-de-main.jpg') center/cover; z-index: 0; }
+.page-formations .gs-kpis::before { content: ""; position: absolute; inset: 0; background: #000000 url('../assets/img/freepik/certificats.jpg') center/cover; z-index: 0; }
 .page-formations .gs-kpis::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.9); z-index: 0; }
 .page-formations .gs-kpis > * { position: relative; z-index: 1; }
 .gs-kpis-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 24px 28px 20px; border-bottom: 1px solid rgba(255,255,255,.14); }
@@ -836,3 +835,8 @@ html body .masterclass .card.feature:not(.is-cta):hover p, html body .on-dark .c
 .gs-staff p { font-size: 13.5px; color: #666; margin: 4px 0 0; text-align: left !important; }
 @media (max-width: 1100px) { .gs-leaders { grid-template-columns: 1fr; } .gs-staff-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .gs-leader { grid-template-columns: 1fr; } .gs-leader-photo { max-height: 420px; } .gs-staff-grid, .gs-staff-grid.g2, .gs-staff-grid.g3 { grid-template-columns: 1fr; } }
+
+/* ===== Retouches du 2026-12-23 : galerie campus ===== */
+html body .gs-mt-photos { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+@media (max-width: 900px) { html body .gs-mt-photos { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; } }
+@media (max-width: 520px) { html body .gs-mt-photos { grid-template-columns: minmax(0,1fr); } }

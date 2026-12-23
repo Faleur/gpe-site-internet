@@ -7,19 +7,28 @@ $u = user();
 if (!$u) $_SESSION['retour'] = 'paiement.php';
 elseif (!empty($u['doit_changer_mdp'])) { flash('Choisissez un mot de passe personnel pour continuer.', 'err'); redirect('espace/profil.php'); }
 $total = total($cours);
-$ouvert = $u && ($total == 0.0 || pay_open());
+$actifs = moyens_actifs();
+$ouvert = $u && ($total == 0.0 || shop_open());
 $err = '';
-$moyen = isset(MOYENS[(string)input('moyen')]) ? input('moyen') : 'carte';
+$moyen = in_array((string)input('moyen'), $actifs, true) ? (string)input('moyen') : $actifs[0];
 
 if (is_post()) {
     csrf_check();
     if (!$u) redirect('paiement.php');
     if (empty($_POST['accord'])) $err = 'Cochez la case d\'accord pour continuer.';
     elseif (abs((float)input('total') - $total) > 0.004) $err = 'Le contenu ou le prix de votre commande a changé. Vérifiez le nouveau total avant de payer.';
-    elseif (!$ouvert) $err = 'Le paiement en ligne n\'est pas encore ouvert.';
+    elseif (!$ouvert) $err = 'Les inscriptions en ligne ne sont pas encore ouvertes.';
+    elseif ($total > 0 && !in_array((string)input('moyen'), $actifs, true)) $err = 'Ce moyen de paiement sera disponible bientôt. Choisissez le paiement en espèces.';
     else {
         $cmd = creer_commande($u, $cours, $moyen);
         if ($total == 0.0) { commande_payee((int)$cmd['id']); redirect('commande.php?ref=' . $cmd['reference']); }
+        if ($moyen === 'especes') {
+            panier_set([]);
+            if (!$cmd['test']) send_mail($cmd['email'], 'Votre commande ' . $cmd['reference'], "Bonjour,\n\nVotre commande {$cmd['reference']} est enregistrée. Montant à régler en espèces au secrétariat du GPE : " . prix($cmd['total'])
+                . ".\nIndiquez cette référence au moment du paiement. Vos cours s'ouvriront dans votre espace dès que le GPE aura enregistré votre paiement.\n\nGPE Kinshasa");
+            log_action('Commande en espèces', $cmd['reference'] . ' · ' . prix($cmd['total']));
+            redirect('commande.php?ref=' . $cmd['reference']);
+        }
         try { redirect(pay_start($cmd, $u)); }
         catch (RuntimeException $x) { $err = $x->getMessage() . ' Aucun montant n\'a été débité. Réessayez dans quelques minutes.'; }
     }
@@ -43,11 +52,12 @@ shop_head('Finaliser votre inscription', '', [['Panier', 'panier.php'], ['Paieme
       <?php elseif ($total > 0): ?>
       <section class="shop-block"><header><b>2</b><h2>Mode de paiement</h2></header>
         <div class="shop-pay" role="radiogroup" aria-label="Mode de paiement">
-          <label><input type="radio" name="moyen" value="carte" form="payer" <?= $moyen === 'carte' ? 'checked' : '' ?>><i class="fa fa-credit-card"></i><span><b>Carte bancaire</b><small>Visa, Mastercard</small></span></label>
-          <label><input type="radio" name="moyen" value="mobile" form="payer" <?= $moyen === 'mobile' ? 'checked' : '' ?>><i class="fa fa-mobile-screen-button"></i><span><b>Mobile Money</b><small>M-Pesa, Airtel Money, Orange Money</small></span></label>
+          <?php foreach (['especes' => ['fa-money-bill-wave', 'Au secrétariat du GPE'], 'mobile' => ['fa-mobile-screen-button', 'M-Pesa, Airtel Money, Orange Money'], 'carte' => ['fa-credit-card', 'Visa, Mastercard']] as $k => [$ic, $sous]): $on = in_array($k, $actifs, true); ?>
+          <label<?= $on ? '' : ' class="off"' ?>><input type="radio" name="moyen" value="<?= $k ?>" form="payer" <?= $on ? ($moyen === $k ? 'checked' : '') : 'disabled' ?>><i class="fa <?= $ic ?>"></i><span><b><?= e(MOYENS[$k] === 'Espèces au GPE' ? 'Espèces' : MOYENS[$k]) ?></b><small><?= $on ? e($sous) : 'Disponible bientôt' ?></small></span></label>
+          <?php endforeach; ?>
         </div>
-        <p class="shop-note"><i class="fa fa-lock"></i><span>Vous payez sur la page du prestataire. Le GPE ne voit et ne conserve ni numéro de carte ni code Mobile Money.</span></p>
-        <details class="shop-guide"><summary>Guide de paiement</summary><ol><li>Choisissez la carte ou Mobile Money, puis cliquez sur « Payer ».</li><li>Sur la page du prestataire, entrez votre numéro de carte ou de téléphone.</li><li>Validez sur votre téléphone ou avec le code envoyé par votre banque.</li><li>Vous revenez ici : le cours s'ouvre dès que le paiement est confirmé.</li></ol></details>
+        <?php if (count($actifs) > 1): ?><p class="shop-note"><i class="fa fa-lock"></i><span>Pour la carte et Mobile Money, vous payez sur la page du prestataire. Le GPE ne voit et ne conserve ni numéro de carte ni code Mobile Money.</span></p><?php endif; ?>
+        <details class="shop-guide"<?= count($actifs) > 1 ? '' : ' open' ?>><summary>Payer en espèces</summary><ol><li>Cliquez sur « Commander » : votre commande reçoit une référence.</li><li>Réglez le montant en espèces au secrétariat du GPE, en indiquant cette référence.</li><li>Le GPE enregistre votre paiement et vos cours s'ouvrent dans votre espace personnel.</li></ol></details>
       </section>
       <?php endif; ?>
     </div>
@@ -57,8 +67,8 @@ shop_head('Finaliser votre inscription', '', [['Panier', 'panier.php'], ['Paieme
       <?php if ($u): ?><form id="payer" method="post" action="paiement.php"><?= csrf_field() ?><input type="hidden" name="total" value="<?= e($total) ?>">
         <p class="shop-who"><small>Commande au nom de</small><b><?= e(fullname($u)) ?></b><small><?= e($u['email']) ?></small></p>
         <label class="shop-ok"><input type="checkbox" name="accord" value="1" required><span>J'ai vérifié ma commande et j'accepte que mes données servent à la traiter (<a href="confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</span></label>
-        <?php if ($ouvert): ?><button class="shop-btn block"><?= $total > 0 ? 'Payer ' . e(prix($total)) : 'Confirmer l\'inscription' ?></button>
-        <?php else: ?><p class="shop-flash err"><i class="fa fa-clock"></i><span>Le paiement en ligne ouvrira bientôt. Pour vous inscrire dès maintenant, écrivez-nous.</span></p><a class="shop-btn block" href="contact.html?objet=<?= rawurlencode('Inscription à un cours en ligne') ?>">Écrire au GPE</a><?php endif; ?>
+        <?php if ($ouvert): ?><button class="shop-btn block" data-especes="Commander · <?= e(prix($total)) ?>" data-ligne="Payer <?= e(prix($total)) ?>"><?= $total == 0.0 ? 'Confirmer l\'inscription' : ($moyen === 'especes' ? 'Commander · ' : 'Payer ') . e(prix($total)) ?></button>
+        <?php else: ?><p class="shop-flash err"><i class="fa fa-clock"></i><span>Les inscriptions en ligne ouvriront bientôt. Pour vous inscrire dès maintenant, écrivez-nous.</span></p><a class="shop-btn block" href="contact.html?objet=<?= rawurlencode('Inscription à un cours en ligne') ?>">Écrire au GPE</a><?php endif; ?>
       </form><?php endif; ?>
     </aside>
   </div>

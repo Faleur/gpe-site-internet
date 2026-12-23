@@ -25,3 +25,4 @@ _build/
 netlify_deploy/
 .claude/
 *.zip
+netlify_deploy_new/

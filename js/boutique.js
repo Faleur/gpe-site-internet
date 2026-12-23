@@ -19,6 +19,12 @@
   var f = document.querySelector('.shop-filters');
   if (f) f.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') f.submit(); });
 
+  // Libellé du bouton de paiement selon le moyen choisi
+  var pay = document.querySelector('button[data-especes]');
+  if (pay) document.querySelectorAll('input[name="moyen"]').forEach(function (r) {
+    r.addEventListener('change', function () { pay.textContent = r.value === 'especes' ? pay.dataset.especes : pay.dataset.ligne; });
+  });
+
   // Onglets (sans JavaScript, tous les panneaux restent lisibles)
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));

@@ -27,6 +27,9 @@ Back-office et espaces personnels (administration, professeurs, étudiants, cand
 
 Les prix et niveaux installés sont des **exemples**. Décochez « Prix d'exemple » dans chaque fiche quand le prix est confirmé : sans cela, le cours n'est pas vendu en production.
 
+### Paiement en espèces (en attendant les paiements en ligne)
+Seules les espèces sont ouvertes : la commande reste « En attente », le client règle au secrétariat avec la référence, puis un administrateur clique sur « Espèces reçues » dans la commande. Mobile Money et carte affichent « Disponible bientôt » et s'ouvrent seuls dès qu'un prestataire est choisi avec ses clés.
+
 ### Ouvrir les vrais paiements
 1. Signer un contrat marchand RDC (CinetPay ou MaxiCash) et recevoir les clés.
 2. Copier `espace/inc/paiement.local.exemple.php` en `espace/inc/paiement.local.php` sur le serveur et y mettre les clés. Ne jamais publier ce fichier.
