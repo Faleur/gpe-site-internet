@@ -73,3 +73,15 @@
     });
   }
 })();
+
+/* Médiathèque : galerie par thèmes (2026-12-23) */
+(function () {
+  var g = document.querySelector('[data-mt-gallery]'); if (!g) return;
+  var tabs = document.querySelectorAll('[data-mt-tab]');
+  function show(cat) {
+    g.querySelectorAll('[data-cat]').forEach(function (f) { f.hidden = f.getAttribute('data-cat') !== cat; });
+    tabs.forEach(function (t) { var on = t.getAttribute('data-mt-tab') === cat; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-mt-tab')); }); });
+  show(tabs[0].getAttribute('data-mt-tab'));
+})();

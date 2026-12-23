@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/inner.css">
-  <link rel="stylesheet" href="css/structure.css?v=20261223b">
+  <link rel="stylesheet" href="css/structure.css?v=20261223c">
   <link rel="stylesheet" href="css/chatbot.css">
   <script>window.GPE_BASE = "";</script>
 <link rel="stylesheet" href="css/sw-menu.css?v=20261214">
@@ -111,37 +111,22 @@ html body #loginForm .field input:focus{border-color:#000;box-shadow:0 0 0 3px r
 </header>
 
 <main id="contenu">
-
-<section class="page-hero on-dark is-short">
-  <div class="page-hero-bg" style="background-image:url('assets/img/visuel-dossier.jpg');background-position:50% 35%" aria-hidden="true"></div>
-  <div class="container">
-    <div class="page-hero-inner">
-      <h1>Connexion à <span class="y">votre espace</span></h1>
-      <p class="slide-text hero-in" style="--d:.3s">Candidats, étudiants, professeurs et équipe du GPE : un seul accès pour suivre une candidature, ses cours, ses devoirs et ses notes.</p>
-      <div class="btn-row hero-in" style="--d:.5s"><a href="espace/inscription.php" class="cbtn cbtn-glass">Pas encore de compte ? Créer mon espace <i class="fa fa-user-plus"></i></a></div>
+<section class="gs-login">
+  <div class="container gs-login-grid">
+    <div class="gs-login-photo reveal">
+      <img src="assets/img/freepik/etudiants.jpg" alt="" loading="eager">
+      <p>Candidature, cours, devoirs et notes : tout votre parcours au même endroit.</p>
     </div>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,70 720,40 C960,12 1200,6 1440,34 L1440,70 L0,70 Z" fill="#fff"/></svg>
-</section>
-<section class="sec">
-  <div class="container split" style="align-items:center">
-    <div class="reveal">
-      <span class="eyebrow">Espace GPE</span>
-      <h2 class="h2">Tout votre parcours <span class="hl">au même endroit</span></h2>
-      <p class="lead">Votre espace s'adapte à votre profil dès la connexion.</p>
-      <ul class="check-list"><li><span><b>Candidats</b> : suivre l'état de la pré-candidature, étape par étape</span></li><li><span><b>Étudiants</b> : cours, supports, devoirs à rendre et notes</span></li><li><span><b>Professeurs</b> : publications, évaluations, corrections et carnet de notes</span></li></ul>
-      <div class="btn-row"><a href="espace-candidat.html" class="cbtn cbtn-dark"><span>Déposer ma pré-candidature</span><span class="cbtn-ic"><i class="fa fa-arrow-right"></i></span></a></div>
-    </div>
-    <form class="form-card login-card reveal" id="loginForm" method="post" action="espace/login.php" novalidate>
-      <span class="login-badge"><i class="fa fa-user-lock"></i></span>
-      <h2 class="h2">Se connecter</h2>
-      <p class="lead" style="font-size:16px">Candidats : utilisez l'adresse de votre pré-candidature. Étudiants et professeurs : celle communiquée par le GPE.</p>
-      <div class="field"><label for="l-email">Adresse électronique</label><input id="l-email" type="email" name="email" required autocomplete="email" placeholder="prenom.nom@exemple.cd"></div>
-      <div class="field"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" name="mot_de_passe" required autocomplete="current-password"></div>
-      <div class="login-row"><label class="consent"><input type="checkbox" name="souvenir"> Se souvenir de moi</label><a href="contact.html?objet=Candidature">Mot de passe oublié ?</a></div>
-      <button type="submit" class="cbtn cbtn-dark"><span>Se connecter</span><span class="cbtn-ic"><i class="fa fa-right-to-bracket"></i></span></button>
+    <form class="gs-login-card reveal" id="loginForm" method="post" action="espace/login.php" novalidate>
+      <span class="gs-login-badge" aria-hidden="true"><i class="fa fa-user-lock"></i></span>
+      <h1>Connexion</h1>
+      <p class="gs-login-sub">Accédez à votre espace GPE</p>
+      <div class="gs-login-field"><label for="l-email">Adresse électronique</label><input id="l-email" type="email" name="email" required autocomplete="email" placeholder="prenom.nom@exemple.cd"></div>
+      <div class="gs-login-field"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" name="mot_de_passe" required autocomplete="current-password"></div>
+      <div class="gs-login-row"><label><input type="checkbox" name="souvenir"> Se souvenir de moi</label><a href="contact.html?objet=Candidature">Mot de passe oublié ?</a></div>
+      <button type="submit" class="gs-login-btn"><span>Se connecter</span><i class="fa fa-arrow-right"></i></button>
       <p class="form-msg" role="status"></p>
-      <p class="login-alt">Pas encore de compte ? <a href="espace/inscription.php">Créer mon espace candidat</a></p>
+      <div class="gs-login-new"><span>Pas encore de compte ?</span><a href="espace/inscription.php" id="loginNew">Créer mon espace <i class="fa fa-angle-right"></i></a></div>
     </form>
   </div>
 </section>
@@ -154,8 +139,16 @@ html body #loginForm .field input:focus{border-color:#000;box-shadow:0 0 0 3px r
   if (q.get('deconnecte')) say('Vous êtes déconnecté. À bientôt.', true);
   if (q.get('retour')) say(q.get('retour') === 'paiement' ? 'Connectez-vous pour finaliser votre commande. Votre panier est conservé.' : 'Connectez-vous pour accéder à votre espace.', false);
   if (q.get('erreur')) say('Adresse électronique ou mot de passe incorrect.', false);
+  var offline = false;
+  fetch(f.action, { method: 'HEAD', credentials: 'same-origin' }).then(function (r) { if (!r.ok) setOffline(); }).catch(setOffline);
+  function setOffline() {
+    offline = true;
+    say('L\'espace en ligne ouvre bientôt. En attendant, déposez votre pré-candidature.', false);
+    var n = document.getElementById('loginNew'); if (n) { n.href = 'espace-candidat.html'; n.firstChild.nodeValue = 'Déposer ma pré-candidature '; }
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (offline) { say('L\'espace en ligne ouvre bientôt. En attendant, déposez votre pré-candidature.', false); return; }
     var btn = f.querySelector('button[type="submit"]');
     if (!f.email.value.trim() || !f.mot_de_passe.value) { say('Renseignez votre adresse électronique et votre mot de passe.', false); return; }
     btn.disabled = true; say('Connexion en cours…', true);
@@ -230,7 +223,7 @@ html body #loginForm .field input:focus{border-color:#000;box-shadow:0 0 0 3px r
 
 <script src="js/site.js"></script>
 <script src="js/scroll-fx.js"></script>
-<script src="js/structure.js?v=20261208b"></script>
+<script src="js/structure.js?v=20261223c"></script>
 <script src="js/chatbot.js?v=20261208b"></script>
 <script src="js/sw-menu.js?v=20261212"></script>
 <script src="js/boutique.js?v=20261214"></script>
